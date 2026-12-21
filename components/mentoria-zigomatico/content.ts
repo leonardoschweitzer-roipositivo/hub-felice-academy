@@ -487,6 +487,8 @@ export const OFERTA = {
     'Encontro presencial para teoria e prática',
     'Curso online Maestria Zigomática',
     'Masterclass Zigomático Descomplicado',
+    'Todos os cursos da Felice Academy, incluindo CRC e Recepção para a sua equipe',
+    'Felice CRM para a sua clínica',
     'Materiais de estudo',
     'Ebook pré e pós-operatório',
     'Miniguia Implante Zigomático',

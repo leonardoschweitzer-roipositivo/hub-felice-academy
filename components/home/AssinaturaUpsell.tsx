@@ -1,0 +1,29 @@
+import Link from 'next/link';
+import '@/styles/assinatura-upsell.css';
+import { ASSINATURA } from './content';
+
+/* Faixa "ou tenha tudo na assinatura", no fim das landings dos cursos.
+   Leva para os planos da home (e não direto ao checkout) para a pessoa
+   ver o que entra no plano antes de decidir. O preço vem de
+   components/home/content.ts, a mesma fonte da home. */
+export function AssinaturaUpsell({ curso }: { curso: string }) {
+  return (
+    <section className="au-faixa" aria-labelledby="au-titulo">
+      <div className="au-card">
+        <div className="au-txt">
+          <span className="au-eyebrow">Assinatura {ASSINATURA.nome}</span>
+          <h2 id="au-titulo">
+            {curso} também está na assinatura. <span className="au-ouro">Leve todos os cursos.</span>
+          </h2>
+          <p>
+            Zigomático, Maestria, CRC, Recepção, Kit Gestão F4 e o Felice CRM num acesso só, por{' '}
+            {ASSINATURA.parcela.vezes} de {ASSINATURA.parcela.valor} no cartão.
+          </p>
+        </div>
+        <Link href="/#planos" className="btn btn-primary btn-lg au-cta">
+          Conhecer a assinatura <span aria-hidden>→</span>
+        </Link>
+      </div>
+    </section>
+  );
+}

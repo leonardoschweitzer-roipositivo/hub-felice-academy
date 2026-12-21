@@ -29,16 +29,16 @@ export function ProdutosLanding() {
               Todos os produtos da <span className="gold-grad">Felice Academy</span>
             </h1>
             <p className="lead reveal d2">
-              Cursos, mentoria e software — em um só lugar. Escolha o próximo passo para sair do
-              improviso e crescer com método.
+              Cursos, mentoria e software em um só lugar. Ou leve todos os cursos e o Felice CRM
+              na assinatura Eu Te Ensino.
             </p>
             <div className="hub-hero-cta reveal d3">
               <a href="#produtos" className="btn btn-primary btn-lg">
                 Ver o catálogo
                 <span className="arrow">→</span>
               </a>
-              <a href="#conteudos" className="btn btn-ghost btn-lg">
-                Materiais práticos
+              <a href="/#planos" className="btn btn-ghost btn-lg">
+                Ver a assinatura
               </a>
             </div>
           </div>

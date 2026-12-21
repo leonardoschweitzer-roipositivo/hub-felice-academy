@@ -43,7 +43,7 @@ export const PRODUTOS: Produto[] = [
     // que o badge dava errado (dizia "Curso").
     titulo: 'Zigomático Descomplicado',
     descricao:
-      'Domine os princípios dos implantes zigomáticos em poucas horas e transforme casos impossíveis em faturamento real — sem encaminhar o paciente.',
+      'Domine os princípios dos implantes zigomáticos em poucas horas e pare de encaminhar os casos complexos que chegam à sua clínica.',
     categoria: 'Masterclass',
     estado: 'disponivel',
     href: '/produtos/masterclass-zigomatico',
@@ -303,7 +303,7 @@ export type Stat = { num: string; label: string };
 
 // ⚠️ Números a confirmar com o cliente.
 export const STATS: Stat[] = [
-  { num: '+1.200', label: 'Dentistas impactados' },
+  { num: '1', label: 'Assinatura com todos os cursos' },
   // Conta os cards realmente visíveis: já ficou desatualizado uma vez.
   { num: String(PRODUTOS_VISIVEIS.length), label: 'Produtos no ecossistema' },
   { num: '+10 anos', label: 'De prática clínica real' },

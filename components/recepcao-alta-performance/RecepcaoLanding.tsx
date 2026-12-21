@@ -1,4 +1,5 @@
 import '@/styles/felice.css';
+import { AssinaturaUpsell } from '@/components/home/AssinaturaUpsell';
 import '@/styles/maestria.css';
 import '@/styles/recepcao-alta-performance.css';
 
@@ -76,6 +77,7 @@ export function RecepcaoLanding() {
         <RecepcaoFinal />
       </main>
 
+      <AssinaturaUpsell curso="Recepção de Alta Performance" />
       <RecepcaoFooter />
 
       <WhatsappFloat href={WHATSAPP_URL} />

@@ -1,4 +1,5 @@
 import '@/styles/felice.css';
+import { AssinaturaUpsell } from '@/components/home/AssinaturaUpsell';
 import '@/styles/maestria.css';
 import '@/styles/vendas-secretaria.css';
 
@@ -75,6 +76,7 @@ export function SecretariaVendeLanding() {
         <SecretariaVendeFinal />
       </main>
 
+      <AssinaturaUpsell curso="CRC de Alta Performance" />
       <SecretariaVendeFooter />
 
       <WhatsappFloat href={WHATSAPP_URL} />

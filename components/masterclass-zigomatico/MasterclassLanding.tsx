@@ -1,4 +1,5 @@
 import '@/styles/felice.css';
+import { AssinaturaUpsell } from '@/components/home/AssinaturaUpsell';
 import '@/styles/maestria.css';
 import '@/styles/masterclass.css';
 
@@ -69,6 +70,7 @@ export function MasterclassLanding() {
         <MasterclassFinal />
       </main>
 
+      <AssinaturaUpsell curso="Zigomático Descomplicado" />
       <MasterclassFooter />
 
       <WhatsappFloat href={WHATSAPP_URL} />

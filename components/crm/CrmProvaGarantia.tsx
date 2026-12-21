@@ -100,11 +100,10 @@ export function CrmGarantia() {
             </div>
           </div>
           <div>
-            <h3>Teste sem risco</h3>
+            <h3>Garantia de 7 dias</h3>
             <p>
-              Use o Felice CRM por 7 dias, sem cartão de crédito. Se não for para a sua clínica,
-              é só não continuar — sem cobrança, sem burocracia. Você só paga quando tiver certeza
-              de que vale a pena.
+              O Felice CRM vem na assinatura da Felice Academy, que tem garantia de 7 dias. Se não
+              for para a sua clínica, você pede o reembolso dentro do prazo.
             </p>
           </div>
         </div>

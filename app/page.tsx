@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Poppins, Lato } from 'next/font/google';
-import { HubLanding } from '@/components/hub/HubLanding';
+import { HomeLanding } from '@/components/home/HomeLanding';
 import { paginaMeta } from '@/lib/seo';
 
 // Mesmas fontes do design system Felice (Poppins display + Lato body).
@@ -19,15 +19,15 @@ const lato = Lato({
 });
 
 export const metadata: Metadata = paginaMeta({
-  title: 'Felice Academy — Educação, Gestão e Software para Dentistas',
+  title: 'Felice Academy — Todos os cursos do Dr. Sócrates em uma assinatura',
   description:
-    'O ecossistema Felice Academy: cursos, mentoria e o Felice CRM. Educação e ferramentas para o dentista evoluir clínica e carreira.',
+    'Assinatura Felice Academy: todos os cursos do Dr. Sócrates Tavares, do zigomático ao treinamento da CRC e da recepção, com o Felice CRM incluso. E mentorias para quem quer acompanhamento de perto.',
 });
 
 export default function HomePage() {
   return (
     <div className={`${poppins.variable} ${lato.variable}`}>
-      <HubLanding />
+      <HomeLanding />
     </div>
   );
 }

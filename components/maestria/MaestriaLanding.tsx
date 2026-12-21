@@ -1,4 +1,5 @@
 import '@/styles/felice.css';
+import { AssinaturaUpsell } from '@/components/home/AssinaturaUpsell';
 import '@/styles/maestria.css';
 
 // import { MaestriaHeader } from './MaestriaHeader';
@@ -73,6 +74,7 @@ export function MaestriaLanding() {
         <MaestriaFinal />
       </main>
 
+      <AssinaturaUpsell curso="A Maestria Zigomática" />
       <MaestriaFooter />
 
       <WhatsappFloat href={WHATSAPP_URL} />

@@ -368,6 +368,35 @@ export const CATALOGO: OfertaKB[] = [
     faq: mentoriaZigo.FAQ,
   },
   {
+    /* Assinatura "Eu Te Ensino" (nova home). Preço e checkout ainda não
+       foram confirmados: por isso `preco: null` e `ofertavel: false`. A
+       Sônia sabe explicar o plano se perguntarem, mas não cita valor nem
+       puxa o assunto sozinha. Quando o preço e a oferta da Greenn forem
+       confirmados, preencha `preco`, troque `entrada`/`rota` e ligue
+       `ofertavel`. */
+    slug: 'eu-te-ensino',
+    nome: 'Eu Te Ensino (assinatura de todos os cursos)',
+    categoria: 'Curso',
+    href: '/',
+    preco: null,
+    entrada: 'checkout',
+    rota: 'spin',
+    ofertavel: false,
+    paraQuem:
+      'dentista que quer todos os cursos da Felice Academy (Zigomático, Maestria, CRC, Recepção e Kit Gestão F4) e o Felice CRM num plano só, com suporte por WhatsApp',
+    naoEhFit:
+      'quem quer acompanhamento próximo do Dr. Sócrates (Mentoria de Gestão F4 ou Mentoria de Zigomático, que já incluem todos os cursos)',
+    gatilhos: ['assinatura', 'todos os cursos', 'plano', 'eu te ensino', 'pacote', 'combo'],
+    lead: 'Todos os cursos da Felice Academy e o Felice CRM numa assinatura anual.',
+    dores: [],
+    inclui: [
+      'Todos os cursos e materiais da Felice Academy',
+      'Felice CRM',
+      'Suporte por WhatsApp',
+    ],
+    faq: [],
+  },
+  {
     /* O CRM está `oculto: true` na vitrine (components/hub/content.ts) mas a
        rota /crm segue no ar e no sitemap. Aqui ele existe para a Sônia SABER
        responder se perguntarem — e é `ofertavel: false` para ela nunca puxar
@@ -381,10 +410,10 @@ export const CATALOGO: OfertaKB[] = [
     rota: 'spin',
     ofertavel: false,
     paraQuem:
-      'clínicas que já são acompanhadas pela Felice — o CRM é contratado à parte e NÃO é bônus da Mentoria de Gestão F4',
+      'alunos e mentorados da Felice: o Felice CRM está incluído nos planos Eu Te Ensino e Eu Te Oriento (mentorias)',
     naoEhFit: 'quem procura um software de gestão para comprar sozinho',
     gatilhos: ['crm', 'software', 'sistema', 'prontuário', 'agenda', 'felice crm'],
-    lead: 'O CRM da Felice, contratado à parte — não vem como bônus de nenhuma mentoria.',
+    lead: 'O CRM da Felice, incluído nos planos de assinatura e nas mentorias.',
     dores: [],
     inclui: [],
     faq: [],
