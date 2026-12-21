@@ -1357,6 +1357,144 @@ html.hm-sem-rolagem {
   }
 }
 
+/* ---------- Gratuitos (seção amarela) ---------- */
+.felice-home .hm-selo--gratuito {
+  background: var(--gold-bright);
+  border: 1px solid var(--gold-bright);
+  color: #231701;
+}
+.felice-home .hm-gratis {
+  padding: clamp(56px, 8vw, 88px) 0;
+  background: var(--gold-bright);
+  color: #231701;
+  scroll-margin-top: 70px;
+}
+.felice-home .hm-gratis-head {
+  max-width: 640px;
+  margin-bottom: 34px;
+}
+.felice-home .hm-gratis-tag {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #231701;
+  color: var(--gold-bright);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.felice-home .hm-gratis h2 {
+  margin: 14px 0 10px;
+  color: #17130a;
+}
+.felice-home .hm-gratis-head p {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: #3d2c06;
+}
+.felice-home .hm-gratis-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.felice-home .hm-gratis-card {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--ink-2);
+}
+.felice-home .hm-gratis-img {
+  position: relative;
+  min-height: 270px;
+}
+.felice-home .hm-gratis-img img {
+  object-fit: cover;
+}
+.felice-home .hm-gratis-txt {
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.felice-home .hm-gratis-txt small {
+  color: var(--gold-bright);
+}
+.felice-home .hm-gratis-txt h3 {
+  margin: 6px 0 10px;
+  font-size: 1.3rem;
+  color: var(--cream);
+}
+.felice-home .hm-gratis-txt p {
+  margin: 0 0 20px;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+.felice-home .hm-gratis-btn {
+  margin-top: auto;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--gold-bright);
+  color: #231701;
+  font-weight: 700;
+}
+.felice-home .hm-gratis-btn.is-off {
+  opacity: 0.55;
+}
+.felice-home .hm-gratis-txt em {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+@media (max-width: 960px) {
+  .felice-home .hm-gratis-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .felice-home .hm-gratis-card {
+    grid-template-columns: 118px 1fr;
+  }
+  .felice-home .hm-gratis-txt {
+    padding: 20px 16px;
+  }
+}
+
+/* ---------- Agentes com Claude ---------- */
+.felice-home .hm-agentes {
+  padding: 0 0 clamp(56px, 8vw, 96px);
+}
+.felice-home .hm-agentes-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  padding: 38px 40px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: linear-gradient(100deg, var(--card-2), var(--card));
+}
+.felice-home .hm-agentes-card h2 {
+  margin: 12px 0 10px;
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+}
+.felice-home .hm-agentes-card p {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--muted);
+}
+.felice-home .hm-agentes-card .btn {
+  flex: none;
+}
+@media (max-width: 860px) {
+  .felice-home .hm-agentes-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 28px 22px;
+  }
+}
+
 /* ---------- Planos ---------- */
 .felice-home .hm-planos {
   position: relative;
@@ -1365,11 +1503,35 @@ html.hm-sem-rolagem {
     linear-gradient(180deg, var(--ink), #0d0c0a);
   border-top: 1px solid var(--line-soft);
 }
-.felice-home .hm-planos-grid {
+.felice-home .hm-pacote {
   display: grid;
-  grid-template-columns: 1.08fr 1fr 1fr;
+  grid-template-columns: 0.8fr 1fr 1fr;
   gap: 22px;
   align-items: stretch;
+}
+.felice-home .hm-pacote + .hm-pacote {
+  margin-top: 44px;
+  padding-top: 44px;
+  border-top: 1px solid var(--line-soft);
+}
+.felice-home .hm-pacote-intro {
+  align-self: center;
+  padding-right: 10px;
+}
+.felice-home .hm-pacote-nome {
+  color: var(--gold-bright);
+  font-family: var(--font-felice-display), 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.felice-home .hm-pacote-intro h3 {
+  margin: 10px 0 12px;
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  color: var(--cream);
+}
+.felice-home .hm-pacote-intro p {
+  margin: 0;
+  color: var(--muted);
 }
 .felice-home .hm-plano {
   position: relative;
@@ -1380,14 +1542,10 @@ html.hm-sem-rolagem {
   border: 1px solid var(--line-soft);
   background: var(--card);
 }
-.felice-home .hm-plano header h3 {
+.felice-home .hm-plano header h4 {
   margin: 0;
   font-size: 1.4rem;
   color: var(--cream);
-}
-.felice-home .hm-plano header h3 span {
-  color: var(--gold);
-  font-size: 1.05rem;
 }
 .felice-home .hm-plano header p {
   margin: 8px 0 0;
@@ -1496,11 +1654,14 @@ html.hm-sem-rolagem {
   }
 }
 @media (max-width: 960px) {
-  .felice-home .hm-planos-grid {
+  .felice-home .hm-pacote {
     grid-template-columns: 1fr;
     max-width: 520px;
     margin: 0 auto;
     gap: 30px;
+  }
+  .felice-home .hm-pacote + .hm-pacote {
+    margin-top: 48px;
   }
 }
 
@@ -1520,7 +1681,7 @@ html.hm-sem-rolagem {
 }
 .felice-home .hm-cmp table {
   width: 100%;
-  min-width: 640px;
+  min-width: 760px;
   border-collapse: collapse;
   font-size: 0.92rem;
 }
@@ -1563,9 +1724,11 @@ html.hm-sem-rolagem {
   color: var(--muted);
 }
 .felice-home .hm-cmp-sim {
+  display: inline-flex;
   color: var(--gold);
 }
 .felice-home .hm-cmp-nao {
+  display: inline-flex;
   color: var(--muted-2);
 }
 .felice-home .hm-consultoria {

@@ -59,7 +59,7 @@ function Fileira({ fileira, onAbrir }: { fileira: Fileira; onAbrir: (p: Poster) 
               />
               <span className="hm-poster-veu" />
               <span className={`hm-selo hm-selo--${p.selo}`}>
-                {p.selo === 'assinatura' ? 'Na assinatura' : 'Por candidatura'}
+                {p.selo === 'gratuito' ? 'Gratuito' : p.selo === 'assinatura' ? 'Na assinatura' : 'Por candidatura'}
               </span>
               <span className="hm-poster-txt">
                 <small>{p.categoria}</small>
@@ -139,7 +139,11 @@ export function Catalogo({ fileiras }: { fileiras: Fileira[] }) {
                 ))}
               </ul>
               <div className="hm-ficha-cta">
-                {aberto.selo === 'assinatura' ? (
+                {aberto.selo === 'gratuito' ? (
+                  <a href="#gratuitos" className="btn btn-primary" onClick={fechar}>
+                    Acessar de graça <span className="arrow">→</span>
+                  </a>
+                ) : aberto.selo === 'assinatura' ? (
                   <AssinarLink className="btn btn-primary">
                     Quero assinar <span className="arrow">→</span>
                   </AssinarLink>
@@ -148,13 +152,17 @@ export function Catalogo({ fileiras }: { fileiras: Fileira[] }) {
                     Conhecer e me candidatar <span className="arrow">→</span>
                   </Link>
                 )}
-                <Link href={aberto.href} className="btn btn-ghost">
-                  {aberto.selo === 'assinatura' ? 'Ver a página do curso' : 'Ver a página'}
-                </Link>
+                {aberto.selo !== 'gratuito' && (
+                  <Link href={aberto.href} className="btn btn-ghost">
+                    {aberto.selo === 'assinatura' ? 'Ver a página do curso' : 'Ver a página'}
+                  </Link>
+                )}
               </div>
               <p className="hm-ficha-nota">
                 {aberto.nota ??
-                  (aberto.selo === 'assinatura'
+                  (aberto.selo === 'gratuito'
+                    ? 'Liberado na plataforma com um cadastro.'
+                    : aberto.selo === 'assinatura'
                     ? 'Incluído no Eu Te Ensino e nas duas mentorias.'
                     : 'Entrada por candidatura. Inclui todos os cursos e o Felice CRM.')}
               </p>
