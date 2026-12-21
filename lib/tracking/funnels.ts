@@ -79,6 +79,15 @@ export const FUNNELS: Record<string, Funnel> = {
     value: 6000.0,
     contentName: 'Mentoria de Zigomático',
   },
+  /* Assinatura anual de todos os cursos, vendida na home (dez/2026).
+     ⚠️ `offer` null até a oferta existir na Greenn; `value` = 12x R$ 197,
+     valor de EXEMPLO do briefing — trocar junto com components/home/content.ts. */
+  'eu-te-ensino': {
+    slug: 'eu-te-ensino',
+    offer: null,
+    value: 2364.0,
+    contentName: 'Assinatura Eu Te Ensino',
+  },
 };
 
 /** Busca por slug do produto (ViewContent / Purchase do browser). */

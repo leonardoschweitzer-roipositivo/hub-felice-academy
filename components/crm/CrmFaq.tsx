@@ -20,8 +20,8 @@ const PERGUNTAS: { q: string; a: string }[] = [
     a: 'Sim. Os dados ficam protegidos na nuvem, com backup e controle de acesso por usuário.',
   },
   {
-    q: 'Posso cancelar quando quiser?',
-    a: 'Pode. O teste é grátis por 7 dias e, depois, você mantém o plano apenas enquanto fizer sentido — sem fidelidade.',
+    q: 'Como eu tenho acesso ao Felice CRM?',
+    a: 'O Felice CRM vem incluso nos planos da Felice Academy: na assinatura Eu Te Ensino, com suporte por WhatsApp, e nas mentorias Eu Te Oriento, com acompanhamento próximo da equipe Felice.',
   },
 ];
 

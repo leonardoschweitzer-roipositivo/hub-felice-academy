@@ -33,12 +33,12 @@ export function CrmHero() {
             enxergar a clínica inteira e crescer com previsibilidade.
           </p>
           <div className="hero-cta reveal d3">
-            <a href="#checkout" className="btn btn-primary btn-lg">
-              Testar grátis por 7 dias <span className="arrow">→</span>
+            <a href="/#planos" className="btn btn-primary btn-lg">
+              Ver os planos com o CRM <span className="arrow">→</span>
             </a>
           </div>
           <div className="hero-trust reveal d4">
-            <span>{check} Sem cartão para testar</span>
+            <span>{check} Incluso nos planos da Felice Academy</span>
             <span>{check} Setup em minutos</span>
             <span>{check} Suporte humano</span>
             <span>{check} 100% na nuvem</span>
@@ -77,9 +77,9 @@ export function CrmHero() {
 
 /* ---------- Números / prova ---------- */
 const STATS = [
-  { num: '+200', label: 'Clínicas organizando a operação' }, // ⚠️ confirmar
+  { num: '4 em 1', label: 'Pacientes, agenda, vendas e faturamento' },
   { num: '0 planilha', label: 'Tudo num só painel' },
-  { num: '7 dias', label: 'Teste grátis sem cartão' },
+  { num: 'Incluso', label: 'Nos planos Eu Te Ensino e Eu Te Oriento' },
   { num: '24/7', label: 'Acesso na nuvem' },
 ];
 
@@ -298,21 +298,21 @@ export function CrmAutoridade() {
 
 /* ---------- Oferta ---------- */
 export function CrmOferta() {
-  // ⚠️ Modelo comercial a definir com o cliente (assinatura / teste grátis).
+  // O CRM não é vendido sozinho: vem nos planos de assinatura e nas mentorias.
   return (
     <section className="sec offer" id="checkout">
       <div className="wrap">
         <div className="sec-head center reveal">
           <span className="eyebrow" style={{ justifyContent: 'center' }}>
-            Comece hoje
+            Como ter o Felice CRM
           </span>
           <h2>
-            Teste o <span className="gold-grad">Felice CRM grátis</span>
+            O Felice CRM vem <span className="gold-grad">nos planos da Felice Academy</span>
           </h2>
         </div>
 
         <div className="offer-card reveal d1">
-          <div className="ribbon">7 dias grátis · sem cartão de crédito</div>
+          <div className="ribbon">Incluso no Eu Te Ensino e no Eu Te Oriento</div>
           <div className="offer-body">
             <h3>Felice CRM — plano completo</h3>
             <ul className="stack-list">
@@ -330,17 +330,13 @@ export function CrmOferta() {
               </li>
             </ul>
 
-            <div className="price-box">
-              <div className="small">A partir de</div>
-              <div className="big">
-                <span className="cur">R$</span>
-                <span className="amount">—</span>
-              </div>
-              <div className="note">⚠️ definir plano/mensalidade · cobrança só após o teste</div>
-            </div>
+            <p className="offer-inclui">
+              Assine o Eu Te Ensino e leve todos os cursos da Felice Academy com o Felice CRM.
+              Nas mentorias, o CRM vem com acompanhamento próximo da equipe Felice.
+            </p>
 
-            <a href="#" className="btn btn-primary btn-lg btn-block" style={{ marginTop: 8 }}>
-              Começar teste grátis <span className="arrow">→</span>
+            <a href="/#planos" className="btn btn-primary btn-lg btn-block" style={{ marginTop: 8 }}>
+              Ver os planos <span className="arrow">→</span>
             </a>
 
             <div className="offer-foot">
@@ -355,7 +351,7 @@ export function CrmOferta() {
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9C9AA0" strokeWidth="2">
                   <path d="M20 6 9 17l-5-5" />
                 </svg>{' '}
-                Cancele quando quiser
+                Suporte da equipe Felice
               </span>
               <span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9C9AA0" strokeWidth="2">
@@ -384,10 +380,10 @@ export function CrmFinal() {
             Comece a gerenciar com <span className="gold-grad">método, não no improviso.</span>
           </h2>
           <p className="lead">
-            Teste o Felice CRM por 7 dias e veja a operação inteira da clínica em um só lugar.
+            Assine a Felice Academy e tenha a operação inteira da clínica em um só lugar, junto com os cursos.
           </p>
-          <a href="#checkout" className="btn btn-primary btn-lg" style={{ marginTop: 24 }}>
-            Testar grátis agora <span className="arrow">→</span>
+          <a href="/#planos" className="btn btn-primary btn-lg" style={{ marginTop: 24 }}>
+            Ver os planos <span className="arrow">→</span>
           </a>
         </div>
       </div>

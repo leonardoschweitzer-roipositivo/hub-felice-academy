@@ -1,5 +1,6 @@
 import '@/styles/felice.css';
 
+import { AssinaturaUpsell } from '@/components/home/AssinaturaUpsell';
 import { whatsappUrl } from '@/lib/whatsapp/contato';
 import { Header } from './sections/Header';
 import { Hero } from './sections/Hero';
@@ -67,6 +68,7 @@ export function FeliceLanding() {
       {/* Única página onde os dois links extras do rodapé se aplicam: é a
           landing do Kit, tem a seção #metodo (as 4 entregas, em
           Componentes) e é aqui que se compra. */}
+      <AssinaturaUpsell curso="O Kit Gestão F4" />
       <Footer checkoutUrl={CHECKOUT_URL} metodoAnchor="#metodo" />
 
       {/* Flutuantes */}

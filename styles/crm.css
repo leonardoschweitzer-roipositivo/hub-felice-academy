@@ -87,3 +87,10 @@
   border: 1px solid var(--line-soft);
   background: rgba(255, 255, 255, 0.03);
 }
+
+/* Texto da oferta: o CRM vem nos planos (sem preço próprio). */
+.felice .offer-inclui {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 20px 0 16px;
+}

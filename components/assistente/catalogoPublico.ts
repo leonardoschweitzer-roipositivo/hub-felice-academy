@@ -69,6 +69,12 @@ export const PRODUTOS_PUBLICOS: Record<string, ProdutoPublico> = {
     href: '/produtos/mentoria-zigomatico/',
     preco: null,
   },
+  'eu-te-ensino': {
+    nome: 'Eu Te Ensino (assinatura de todos os cursos)',
+    categoria: 'Curso',
+    href: '/',
+    preco: null,
+  },
   crm: {
     nome: 'Felice CRM',
     categoria: 'Software',

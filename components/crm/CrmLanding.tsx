@@ -12,7 +12,7 @@ import {
   CrmOferta,
   CrmFinal,
 } from './CrmSections';
-import { CrmDepoimentos, CrmGarantia } from './CrmProvaGarantia';
+import { CrmGarantia } from './CrmProvaGarantia';
 import { CrmFaq } from './CrmFaq';
 
 import { Footer } from '@/components/felice/sections/Footer';
@@ -51,7 +51,6 @@ export function CrmLanding() {
         </div>
 
         <CrmAutoridade />
-        <CrmDepoimentos />
         <CrmOferta />
         <CrmGarantia />
         <CrmFaq />

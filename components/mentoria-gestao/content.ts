@@ -35,7 +35,7 @@ export const WHATSAPP_URL = whatsappUrl(
 export const HERO = {
   eyebrow: 'Mentoria de gestão · Método F4',
   titlePre: 'Tire a sua clínica das suas costas e transforme-a em uma',
-  titleGold: 'empresa que atende, agenda e vende no automático.',
+  titleGold: 'empresa que atende, agenda e vende com processo.',
   lead: 'Uma mentoria guiada pelos 4 pilares — Atendimento, Comercial, Marketing e Gestão — com plataforma de aulas, encontros ao vivo, treinamento da sua equipe e acompanhamento de perto do Dr. Sócrates. Para você sair do improviso e operar com processo, previsibilidade e lucro.',
   ctaPrimary: 'Quero me candidatar',
   ctaSecondary: 'Ver o que você recebe',
@@ -357,6 +357,8 @@ export const OFERTA = {
   titulo: 'Mentoria de Gestão F4 — candidate-se',
   itens: [
     'Plataforma de aulas completa (4 pilares · 2 cursos · +40 aulas)',
+    'Todos os cursos da Felice Academy (tudo do plano Eu Te Ensino)',
+    'Felice CRM para a sua clínica',
     'Encontros ao vivo individuais e em grupo',
     'Treinamento da sua equipe nos 4 pilares',
     'Kit Gestão F4 interativo (com IA e simuladores)',

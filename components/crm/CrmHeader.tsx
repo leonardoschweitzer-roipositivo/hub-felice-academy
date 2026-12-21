@@ -27,8 +27,8 @@ export function CrmHeader() {
           <a href="#funcionalidades" className="btn btn-ghost">
             Funcionalidades
           </a>
-          <a href="#checkout" className="btn btn-primary">
-            Testar grátis
+          <a href="/#planos" className="btn btn-primary">
+            Ver os planos
           </a>
         </div>
       </div>
