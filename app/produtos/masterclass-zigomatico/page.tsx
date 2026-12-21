@@ -19,9 +19,9 @@ const lato = Lato({
 });
 
 export const metadata: Metadata = paginaMeta({
-  title: 'Masterclass Zigomático Descomplicado — Dr. Sócrates Tavares | Felice Academy',
+  title: 'Masterclass gratuita Zigomático Descomplicado — Dr. Sócrates Tavares | Felice Academy',
   description:
-    'Domine os princípios dos implantes zigomáticos em poucas horas e transforme casos impossíveis em faturamento real. Masterclass do Dr. Sócrates Tavares — acesso completo com todos os bônus por R$ 67 (ou 12x de R$ 6,89). Garantia de 7 dias.',
+    'Entenda os princípios dos implantes zigomáticos em poucas horas, com casos reais comentados pelo Dr. Sócrates Tavares. Masterclass gratuita: faça o cadastro e a equipe libera o acesso pelo WhatsApp.',
 });
 
 export default function MasterclassZigomaticoPage() {

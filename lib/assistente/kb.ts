@@ -21,8 +21,11 @@ import { CATALOGO, POR_SLUG, type OfertaKB } from './catalogo';
 /** Como a oferta aparece no catálogo compacto. */
 function linhaCompacta(o: OfertaKB): string {
   const preco = o.preco ?? 'SEM PREÇO PÚBLICO — nunca cite valor';
-  const entrada =
-    o.entrada === 'checkout' ? 'compra direta no checkout' : 'entrada por candidatura';
+  const entrada = {
+    checkout: 'compra direta no checkout',
+    candidatura: 'entrada por candidatura',
+    cadastro: 'cadastro na página, a equipe libera o acesso pelo WhatsApp',
+  }[o.entrada];
   const rotas = { curta: 'ROTA CURTA', media: 'ROTA MÉDIA', spin: 'ROTA SPIN' };
   const linhas = [
     `### ${o.nome}`,

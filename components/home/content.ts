@@ -239,14 +239,6 @@ export const POSTERS: Poster[] = FILEIRAS.flatMap((f) => f.itens);
 
 /* ---------- Faixa de prova (só números verificáveis) ---------- */
 export const PROVA: { num: string; label: string }[] = [
-  { num: '5', label: 'Cursos e materiais na assinatura' },
-  { num: '2', label: 'Trilhas de mentoria' },
-  { num: '4', label: 'Pilares do método F4' },
-  { num: '7 dias', label: 'De garantia' },
-];
-
-/** Mesma faixa, com a seção gratuita no ar. */
-export const PROVA_COM_GRATUITOS: { num: string; label: string }[] = [
   { num: '4', label: 'Cursos na assinatura' },
   { num: '2', label: 'Conteúdos gratuitos' },
   { num: '2', label: 'Trilhas de mentoria' },

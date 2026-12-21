@@ -1,6 +1,5 @@
 import { check } from '../ui/icons';
 import { KitMockup, type KitMockupId } from './KitMockup';
-import { VALOR_AVULSO } from '../config';
 
 /* Entregas do kit. Para incluir/remover um item, edite este array. */
 type Entrega = {
@@ -100,9 +99,6 @@ export function Componentes() {
                   </li>
                 ))}
               </ul>
-              <p className="val">
-                Valor avulso: <b>{VALOR_AVULSO[e.mock]}</b>
-              </p>
             </div>
           </div>
         ))}

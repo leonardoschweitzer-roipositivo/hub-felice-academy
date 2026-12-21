@@ -25,13 +25,13 @@ export const PRODUTOS_PUBLICOS: Record<string, ProdutoPublico> = {
     nome: 'Kit Sistema de Gestão F4',
     categoria: 'Curso',
     href: '/produtos/kitgestaof4/',
-    preco: 'R$ 97 à vista ou 12x de R$ 9,97',
+    preco: 'Gratuito',
   },
   'masterclass-zigomatico': {
     nome: 'Zigomático Descomplicado',
     categoria: 'Masterclass',
     href: '/produtos/masterclass-zigomatico/',
-    preco: 'R$ 67,00 à vista ou 12x de R$ 6,89',
+    preco: 'Gratuito',
   },
   'maestria-zigomatica': {
     nome: 'Maestria Zigomática',

@@ -53,7 +53,7 @@ const CENAS: Cena[] = [
   },
   {
     aba: 'Implementar',
-    pergunta: 'Comprei hoje. Por onde começo na minha clínica?',
+    pergunta: 'Recebi o acesso hoje. Por onde começo na minha clínica?',
     resposta: [
       <p key="a">Comece pela Linha de Frente, onde o paciente chega primeiro:</p>,
       <ol key="b">

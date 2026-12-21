@@ -3,7 +3,7 @@
 
    Por que não reusar `PRODUTOS_VISIVEIS` de components/hub/content.ts:
    aquele array descreve a VITRINE, não o catálogo comercial. Faltam nele
-   o Kit Gestão F4 (R$ 97, a oferta de entrada mais barata do site, que só
+   o Kit Gestão F4 (gratuito, a porta de entrada do site, que só
    aparece como `MATERIAIS`) e sobra o card "Mentorias", que é um hub com
    duas trilhas dentro, não um produto que se recomenda.
 
@@ -18,7 +18,6 @@ import { FUNNELS } from '@/lib/tracking/funnels';
 import { PRODUTOS_PUBLICOS } from '@/components/assistente/catalogoPublico';
 
 import { FAQ as kitFaq } from '@/components/felice/faq';
-import { PRECO as kitPreco } from '@/components/felice/config';
 import * as masterclass from '@/components/masterclass-zigomatico/content';
 import * as maestria from '@/components/maestria/content';
 import * as crc from '@/components/vendas-secretaria/content';
@@ -27,7 +26,8 @@ import * as consultoria from '@/components/consultoria/content';
 import * as mentoriaGestao from '@/components/mentoria-gestao/content';
 import * as mentoriaZigo from '@/components/mentoria-zigomatico/content';
 
-export type Entrada = 'checkout' | 'candidatura';
+/** `cadastro`: gratuito, a equipe libera o acesso pelo WhatsApp. */
+export type Entrada = 'checkout' | 'candidatura' | 'cadastro';
 
 export type OfertaKB = {
   /** Igual à chave em lib/tracking/funnels.ts. É o que a IA emite em
@@ -86,12 +86,12 @@ export const CATALOGO: OfertaKB[] = [
     nome: 'Kit Sistema de Gestão F4',
     categoria: 'Curso',
     href: '/produtos/kitgestaof4/',
-    preco: precoDe(kitPreco),
-    entrada: 'checkout',
+    preco: 'Gratuito',
+    entrada: 'cadastro',
     rota: 'curta',
     ofertavel: true,
     paraQuem:
-      'dentista ou dono(a) de clínica que ainda não tem processo escrito e quer começar hoje, com investimento baixo: POP, scripts de atendimento e de agendamento e calendário de marketing prontos para entregar à equipe',
+      'dentista ou dono(a) de clínica que ainda não tem processo escrito e quer começar sem investir: POP, scripts de atendimento e de agendamento e calendário de marketing prontos para entregar à equipe',
     naoEhFit:
       'quem já tem processo rodando e precisa de acompanhamento de perto — esse é o terreno da Consultoria ou da Mentoria de Gestão',
     gatilhos: [
@@ -105,10 +105,12 @@ export const CATALOGO: OfertaKB[] = [
       'organizar a clínica',
       'documento pronto',
       'barato',
+      'gratuito',
+      'grátis',
       'começar',
       'calendário de marketing',
     ],
-    lead: 'Os documentos, scripts e rotinas que organizam a clínica sem depender de você — prontos para a equipe aplicar, com acesso imediato e vitalício.',
+    lead: 'Os documentos, scripts e rotinas que organizam a clínica sem depender de você — prontos para a equipe aplicar. Gratuito: a equipe libera o acesso pelo WhatsApp.',
     dores: [
       'cada um da equipe atende de um jeito',
       'nada está escrito: o processo mora na cabeça do dono',
@@ -121,7 +123,6 @@ export const CATALOGO: OfertaKB[] = [
       'Scripts de Agendamento — CRC',
       'Calendário Editorial de Marketing',
       'Área do Kit com busca, IA e 17 ferramentas',
-      'Garantia incondicional de 7 dias',
     ],
     faq: kitFaq,
   },
@@ -130,12 +131,12 @@ export const CATALOGO: OfertaKB[] = [
     nome: 'Zigomático Descomplicado',
     categoria: 'Masterclass',
     href: '/produtos/masterclass-zigomatico/',
-    preco: precoDe(masterclass.PLANOS[0]),
-    entrada: 'checkout',
+    preco: 'Gratuito',
+    entrada: 'cadastro',
     rota: 'curta',
     ofertavel: true,
     paraQuem:
-      'cirurgião-dentista ou implantodontista que quer entender os princípios do implante zigomático em poucas horas, com investimento baixo, antes de decidir se vai fundo na técnica',
+      'cirurgião-dentista ou implantodontista que quer entender os princípios do implante zigomático em poucas horas, sem investir, antes de decidir se vai fundo na técnica',
     naoEhFit:
       'quem já domina a teoria e quer prática guiada — aí o caminho é a Maestria ou a Mentoria de Zigomático',
     gatilhos: [
@@ -149,6 +150,8 @@ export const CATALOGO: OfertaKB[] = [
       'entender',
       'começar',
       'barato',
+      'gratuito',
+      'grátis',
       'primeiro contato',
     ],
     lead: masterclass.HERO.lead,

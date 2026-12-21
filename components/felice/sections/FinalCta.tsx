@@ -1,4 +1,3 @@
-import { CHECKOUT_URL } from '../config';
 export function FinalCta() {
   return (
     <section className="sec final">
@@ -10,15 +9,14 @@ export function FinalCta() {
           Sua clínica pode rodar <span className="gold-grad">com método</span> a partir de agora.
         </h2>
         <p className="lead">
-          A plataforma completa — com busca, IA e ferramentas —, acesso imediato e garantia de 7
-          dias. Tudo por <b style={{ color: 'var(--cream)' }}>R$ 97</b> — menos do que você perde com
-          um único paciente que não agendou.
+          A plataforma completa, com busca, IA e ferramentas para a equipe, sem custo. Faça o cadastro
+          e a equipe libera o seu acesso pelo WhatsApp.
         </p>
         <a
-          href={CHECKOUT_URL}
+          href="#cadastro"
           className="btn btn-primary btn-lg"
         >
-          Liberar Acesso por R$ 97 <span className="arrow">→</span>
+          Liberar meu acesso gratuito <span className="arrow">→</span>
         </a>
       </div>
     </section>

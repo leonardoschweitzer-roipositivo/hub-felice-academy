@@ -2,21 +2,17 @@ import { whatsappUrl } from '@/lib/whatsapp/contato';
 
 /* ============================================================
    MASTERCLASS ZIGOMÁTICO DESCOMPLICADO · conteúdo da landing
-   Produto de ticket baixo, acesso único de R$ 67 com checkout.
-   Edite SÓ aqui copy, segredos, bônus, planos, depoimentos e FAQ.
+   Gratuita desde 21/12/2026 (antes, R$ 67): a página gera o lead e a
+   equipe libera o acesso pelo WhatsApp (components/liberacao).
+   Edite SÓ aqui copy, segredos, bônus, depoimentos e FAQ.
 
    ⚠️ TROCAR antes de publicar:
    - DEPOIMENTOS: conferir se o nome de cada item bate com quem aparece
      no vídeo — os embeds entraram na ordem em que foram enviados.
    ============================================================ */
 
-/** Checkout do acesso (R$ 67) na Greenn/Payfast. O código da oferta
- *  (`eKgG4W`) também vive em lib/tracking/funnels.ts — trocar nos dois. */
-export const CHECKOUT_URL =
-  'https://payfast.greenn.com.br/144108/offer/eKgG4W?ch_id=142077';
-
-/** Âncora interna para a seção de planos/acesso. */
-export const OFERTA_ANCHOR = '#acesso';
+/** Âncora do cadastro, destino de todos os botões da página. */
+export const OFERTA_ANCHOR = '#cadastro';
 
 /** Embed da VSL no hero. O wrapper `.mc-video` já é 16:9 e posiciona o
  *  iframe, então o <div style="padding-top:56.25%"> do snippet do Panda
@@ -38,7 +34,7 @@ export const HERO = {
   titlePre: 'Zigomático',
   titleGold: 'Descomplicado.',
   lead: 'Entenda os princípios dos implantes zigomáticos numa aula direta e veja como indicar e planejar os casos de maxila atrófica severa com mais segurança — em vez de encaminhar o paciente para outro profissional.',
-  ctaPrimary: 'Garantir acesso por R$ 67',
+  ctaPrimary: 'Liberar meu acesso gratuito',
   videoTitle: 'Masterclass Zigomático Descomplicado',
   /** Texto ao redor do vídeo (abaixo). */
   abaixoVideo:
@@ -120,7 +116,7 @@ export const APRENDIZADO_IMGS: Aprendizado[] = [
 export const FAIXA_CTA = {
   pre: 'Não encaminhe mais pacientes.',
   gold: 'Não perca mais faturamento.',
-  cta: 'Assistir a masterclass agora',
+  cta: 'Liberar meu acesso gratuito',
 };
 
 /* ---------- Casos reais (carrossel) ---------- */
@@ -178,7 +174,7 @@ export const DESTAQUE = {
   titulo: 'A chave para transformar casos impossíveis em oportunidades lucrativas.',
   texto:
     'É só apertar o play, e você vai entender com clareza os princípios, os protocolos e o raciocínio clínico que separam o dentista que encaminha do dentista que opera os casos de maior valor da sua agenda.',
-  cta: 'Assistir a masterclass e baixar os bônus',
+  cta: 'Quero assistir de graça',
 };
 
 /* ---------- Depoimentos ----------
@@ -226,67 +222,24 @@ export const DEPOIMENTOS: Depoimento[] = [
 ];
 
 /* ---------- Bônus aceleradores ----------
-   `valor` é a ancoragem de valor percebido (R$). Somado automaticamente. */
-export const BONUS: { tag: string; titulo: string; texto: string; valor: number }[] = [
-  { tag: 'Ebook', titulo: 'Mini guia de implantes zigomáticos avançados', texto: 'Este guia foi pensado para simplificar e acelerar a curva: do raciocínio de indicação à conduta segura, num material direto e fácil de consultar.', valor: 97 },
-  { tag: 'Aula bônus', titulo: 'Cirurgia real com caso clínico comentado', texto: 'Acompanhe uma cirurgia real, comentada passo a passo pelo Dr. Sócrates — da decisão à execução guiada.', valor: 197 },
-  { tag: 'Aula bônus', titulo: 'Como precificar casos complexos', texto: 'Saia do achismo: critérios práticos para precificar reabilitações de alto valor com segurança e margem.', valor: 297 },
-  { tag: 'Ebook · Check-list', titulo: 'Pré e pós-operatório', texto: 'Um check-list direto e objetivo de tudo que você precisa antes, durante e depois da cirurgia, para reduzir intercorrências.', valor: 197 },
-  { tag: 'Acesso exclusivo', titulo: 'Grupo do WhatsApp', texto: 'Durante 9 meses, você terá acesso a um grupo fechado e exclusivo para tirar dúvidas e trocar com colegas e com a equipe.', valor: 307 },
-  { tag: 'Voucher', titulo: 'R$ 500 de desconto no Guia da Maestria', texto: 'Um voucher de desconto exclusivo para você dar o próximo passo e entrar na Maestria Zigomática (o curso completo).', valor: 500 },
+   O grupo de WhatsApp (9 meses) e o voucher de R$ 500 da Maestria eram da
+   versão paga e saíram com ela. Só voltam se a equipe confirmar que valem
+   também para o acesso gratuito. */
+export const BONUS: { tag: string; titulo: string; texto: string }[] = [
+  { tag: 'Ebook', titulo: 'Mini guia de implantes zigomáticos avançados', texto: 'Este guia foi pensado para simplificar e acelerar a curva: do raciocínio de indicação à conduta segura, num material direto e fácil de consultar.' },
+  { tag: 'Aula bônus', titulo: 'Cirurgia real com caso clínico comentado', texto: 'Acompanhe uma cirurgia real, comentada passo a passo pelo Dr. Sócrates — da decisão à execução guiada.' },
+  { tag: 'Aula bônus', titulo: 'Como precificar casos complexos', texto: 'Saia do achismo: critérios práticos para precificar reabilitações de alto valor com segurança e margem.' },
+  { tag: 'Ebook · Check-list', titulo: 'Pré e pós-operatório', texto: 'Um check-list direto e objetivo de tudo que você precisa antes, durante e depois da cirurgia, para reduzir intercorrências.' },
 ];
 
-/* ---------- Acesso único (R$ 67) ----------
-   Era Acesso grátis × Premium; o gratuito saiu em 10/08/2026. `PLANOS`
-   continua sendo lista para o dia em que voltar a ter mais de um.
-   `parcela` + `aVista` seguem o mesmo formato das outras landings
-   (ver OFERTA em recepcao-alta-performance/content.ts). */
-export type Plano = {
-  nome: string;
-  /** Preço parcelado em destaque no card. */
-  parcela: { vezes: string; valor: string };
-  /** Preço à vista, na linha de apoio. */
-  aVista: string;
-  ribbon?: string;
-  destaque?: boolean;
-  /** Itens inclusos neste plano (subset de ITENS_ACESSO). */
-  inclui: string[];
-  cta: string;
-  /** Destino do CTA. */
-  href: string;
-};
-
-/** Linhas da tabela comparativa (na ordem). */
+/** O que entra no acesso gratuito (cadastro e assistente do site). */
 export const ITENS_ACESSO: string[] = [
   'Masterclass Zigomático Descomplicado',
   'Ebook · Mini guia de implantes zigomáticos',
   'Aula bônus · Cirurgia real comentada',
   'Aula bônus · Como precificar casos complexos',
   'Ebook · Check-list pré e pós-operatório',
-  'Acesso ao grupo do WhatsApp (9 meses)',
-  'Voucher de R$ 500 no Guia da Maestria',
 ];
-
-export const PLANOS: Plano[] = [
-  {
-    nome: 'Acesso completo',
-    parcela: { vezes: '12x', valor: 'R$ 6,89' },
-    aVista: 'R$ 67,00',
-    // Sem `ribbon`: "Mais escolhido" só faz sentido comparando com algo.
-    destaque: true,
-    inclui: ITENS_ACESSO, // tudo
-    cta: 'Quero meu acesso',
-    href: CHECKOUT_URL,
-  },
-];
-
-/* ---------- Garantia ---------- */
-export const GARANTIA = {
-  titulo: 'Garantia Masterclass',
-  texto:
-    'Assista à masterclass com calma e veja os bônus na prática. Se nos primeiros 7 dias não for para você, é só pedir o reembolso — devolvemos 100% do valor, sem burocracia.',
-  cta: 'Assistir a masterclass agora',
-};
 
 /* ---------- Autoridade / Sobre mim ---------- */
 export const MENTOR = {
@@ -316,19 +269,19 @@ export const STATS: { num: string; label: string }[] = [
 export const FAQ: { q: string; a: string }[] = [
   {
     q: 'A masterclass é gravada ou ao vivo?',
-    a: 'É gravada: você assiste no seu ritmo. Com o acesso você garante também todos os bônus e o material para consultar quando quiser.',
+    a: 'É gravada: você assiste no seu ritmo. Com o acesso você recebe também os bônus.',
   },
   {
     q: 'Preciso já operar zigomático para aproveitar?',
     a: 'Não. A masterclass parte dos princípios e do raciocínio de indicação — serve tanto para quem quer começar com segurança quanto para quem já opera e busca um protocolo mais previsível.',
   },
   {
-    q: 'O que exatamente eu levo por R$ 67?',
-    a: 'A masterclass completa mais todos os bônus aceleradores: os ebooks, a aula de cirurgia real comentada, a aula de precificação, o grupo de WhatsApp por 9 meses e o voucher de R$ 500 no Guia da Maestria. É pagamento único, sem mensalidade — e dá para parcelar em até 12x de R$ 6,89.',
+    q: 'É gratuita mesmo? O que eu recebo?',
+    a: 'Sim, sem custo e sem cartão. Você recebe a masterclass completa, os dois ebooks, a aula de cirurgia real comentada e a aula de precificação.',
   },
   {
-    q: 'Como funciona a garantia?',
-    a: 'Você tem 7 dias de garantia incondicional. Se não for para você, devolvemos 100% do valor, sem burocracia.',
+    q: 'Como eu recebo o acesso?',
+    a: 'Você preenche o cadastro nesta página e envia a mensagem que abre pronta no WhatsApp. A equipe confere e libera o seu acesso por lá.',
   },
 ];
 
@@ -338,5 +291,5 @@ export const FINAL = {
   titlePre: 'Pare de encaminhar o caso da sua vida.',
   titleGold: 'Aprenda a operá-lo — descomplicado.',
   lead: 'Assista à Masterclass Zigomático Descomplicado e dê o primeiro passo para se tornar referência em maxila atrófica severa na sua região.',
-  cta: 'Assistir a masterclass e baixar os bônus',
+  cta: 'Quero assistir de graça',
 };

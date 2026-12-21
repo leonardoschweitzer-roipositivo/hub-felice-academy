@@ -34,7 +34,7 @@ const SLIDES: Slide[] = [
         <span className="heroc-eyebrow">Assistente F4 · IA</span>
         <h4 className="heroc-h">Seu mentor de implementação</h4>
         <div className="heroc-chat heroc-seq">
-          <div className="heroc-bubble user">Comprei hoje. Por onde começo na minha clínica?</div>
+          <div className="heroc-bubble user">Recebi o acesso hoje. Por onde começo na minha clínica?</div>
           {/* "digitando" e a resposta dividem o mesmo espaço: um some, o outro entra */}
           <div className="heroc-seq-slot">
             <div className="heroc-typing">

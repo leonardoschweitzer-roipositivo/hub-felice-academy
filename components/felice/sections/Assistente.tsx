@@ -82,8 +82,8 @@ export function Assistente() {
               </li>
             ))}
             <li className="assist-cta reveal d4">
-              <a href="#checkout" className="btn btn-primary btn-lg">
-                Liberar Acesso por R$ 97 <span className="arrow">→</span>
+              <a href="#cadastro" className="btn btn-primary btn-lg">
+                Liberar meu acesso gratuito <span className="arrow">→</span>
               </a>
             </li>
           </ul>

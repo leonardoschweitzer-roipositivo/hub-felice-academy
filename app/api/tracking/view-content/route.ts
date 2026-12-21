@@ -77,7 +77,7 @@ export async function POST(req: Request) {
     eventId,
     slug,
     eventSourceUrl: urlDaLanding(body.url, slug),
-    value: funnel.value,
+    value: funnel.gratuito ? undefined : funnel.value,
     contentName: funnel.contentName,
     identity: {
       visitorId: jar.get('visitor_id')?.value ?? null,

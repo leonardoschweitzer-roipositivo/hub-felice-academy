@@ -25,13 +25,15 @@ export type LeadArgs = {
   /** Produto recomendado pela IA. `null` quando a conversa não chegou a
    *  recomendar nada e a pessoa mesmo assim deixou o contato. */
   slug: string | null;
-  /** Página onde a conversa aconteceu — vira o event_source_url. */
+  /** De onde veio o lead. Default: 'assistente'. */
+  source?: string;
+  /** Página onde o lead nasceu: vira o event_source_url. */
   pagePath: string;
   eventId: string; // 'lead_<uuid>' vindo do browser (mesmo event_id → dedup)
   identity: IdentityInput;
 };
 
-/** Dispara o Lead do assistente ao CAPI. Como o SubmitApplication, é
+/** Dispara o Lead (assistente ou liberação gratuita) ao CAPI. Como o SubmitApplication, é
  *  adicional: falhar aqui nunca pode custar o lead. */
 export async function sendLeadEvent(args: LeadArgs) {
   const funnel = args.slug ? funnelBySlug(args.slug) : undefined;
@@ -39,6 +41,7 @@ export async function sendLeadEvent(args: LeadArgs) {
     eventId: args.eventId,
     slug: args.slug,
     pagePath: args.pagePath,
+    source: args.source,
     contentName: funnel?.contentName,
     identity: args.identity,
   });

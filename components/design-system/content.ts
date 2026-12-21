@@ -24,12 +24,12 @@ export const SECOES = [
 
 /* ---------- 01 Marca ---------- */
 export const PRODUTOS = [
-  { nome: 'Kit Sistema de Gestão F4', rota: '/produtos/kitgestaof4', tipo: 'Materiais', preco: 'R$ 97 ou 12x R$ 9,97', frente: 'NEGÓCIO' },
+  { nome: 'Kit Sistema de Gestão F4', rota: '/produtos/kitgestaof4', tipo: 'Materiais', preco: 'Gratuito (cadastro)', frente: 'NEGÓCIO' },
   { nome: 'CRC de Alta Performance', rota: '/produtos/vendas-secretaria', tipo: 'Curso', preco: 'R$ 597 ou 12x R$ 61,38', frente: 'NEGÓCIO' },
   { nome: 'Recepção de Alta Performance', rota: '/produtos/recepcao-alta-performance', tipo: 'Curso', preco: 'R$ 597 ou 12x R$ 61,38', frente: 'NEGÓCIO' },
   { nome: 'Consultoria Gestão F4', rota: '/produtos/consultoria', tipo: 'Consultoria', preco: 'Nunca publicar', frente: 'NEGÓCIO' },
   { nome: 'Mentoria de Gestão F4', rota: '/produtos/mentoria-gestao-f4', tipo: 'Mentoria', preco: 'Nunca publicar', frente: 'NEGÓCIO' },
-  { nome: 'Zigomático Descomplicado', rota: '/produtos/masterclass-zigomatico', tipo: 'Masterclass', preco: 'R$ 67 ou 12x R$ 6,89', frente: 'CLÍNICA' },
+  { nome: 'Zigomático Descomplicado', rota: '/produtos/masterclass-zigomatico', tipo: 'Masterclass', preco: 'Gratuito (cadastro)', frente: 'CLÍNICA' },
   { nome: 'Maestria Zigomática', rota: '/produtos/maestria-zigomatica', tipo: 'Curso', preco: 'R$ 1.599 ou 12x R$ 164,40', frente: 'CLÍNICA' },
   { nome: 'Mentoria de Zigomático', rota: '/produtos/mentoria-zigomatico', tipo: 'Mentoria', preco: 'Nunca publicar', frente: 'CLÍNICA' },
 ] as const;

@@ -91,7 +91,7 @@ export const MAPA_PUBLICO: NoRota[] = [
             rota: '/produtos/kitgestaof4/',
             nome: 'Kit Gestão F4',
             mock: 'landing',
-            tag: { t: 'R$ 97', k: 'ok' },
+            tag: { t: 'Gratuito', k: 'ok' },
             funil: funilPago(),
             filhos: [
               {
@@ -121,7 +121,7 @@ export const MAPA_PUBLICO: NoRota[] = [
             nome: 'Masterclass Zigomático',
             mock: 'landing',
             nota: 'o obrigado entrega a aula',
-            tag: { t: 'R$ 67', k: 'ok' },
+            tag: { t: 'Gratuito', k: 'ok' },
             funil: funilPago(),
           },
           {

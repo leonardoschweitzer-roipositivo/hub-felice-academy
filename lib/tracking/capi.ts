@@ -135,7 +135,9 @@ export function buildApplicationEvent(args: {
 export function buildLeadEvent(args: {
   eventId: string; // 'lead_<uuid>' — mesmo do Pixel do browser (dedup)
   slug: string | null; // produto recomendado; null = conversa sem recomendação
-  pagePath: string; // pathname onde a conversa rolou
+  pagePath: string; // pathname onde o lead nasceu
+  /** De onde veio o lead. Default: 'assistente'. */
+  source?: string;
   contentName?: string;
   identity: IdentityInput;
   eventTime?: number;
@@ -148,7 +150,7 @@ export function buildLeadEvent(args: {
     event_source_url: `${SITE_URL}${args.pagePath}`,
     user_data: buildUserData(args.identity),
     custom_data: {
-      source: 'assistente',
+      source: args.source ?? 'assistente',
       lead_type: 'cold',
       ...(args.slug ? { product_slug: args.slug } : {}),
       ...(args.contentName ? { content_name: args.contentName } : {}),
@@ -165,7 +167,8 @@ export function buildViewContentEvent(args: {
   eventId: string;
   slug: string;
   eventSourceUrl: string;
-  value: number;
+  /** Ausente nas páginas gratuitas: não há venda para atribuir valor. */
+  value?: number;
   contentName: string;
   identity: IdentityInput;
   eventTime?: number;
@@ -178,8 +181,7 @@ export function buildViewContentEvent(args: {
     event_source_url: args.eventSourceUrl,
     user_data: buildUserData(args.identity),
     custom_data: {
-      currency: 'BRL',
-      value: args.value,
+      ...(args.value === undefined ? {} : { currency: 'BRL', value: args.value }),
       content_name: args.contentName,
       content_ids: [args.slug],
       content_type: 'product',

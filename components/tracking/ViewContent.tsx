@@ -42,8 +42,7 @@ export function ViewContent({ slug }: { slug: string }) {
         content_name: f?.contentName ?? slug,
         content_ids: [slug],
         content_type: 'product',
-        value: f?.value,
-        currency: 'BRL',
+        ...(f?.gratuito ? {} : { value: f?.value, currency: 'BRL' }),
       },
       { eventID: eventId },
     );

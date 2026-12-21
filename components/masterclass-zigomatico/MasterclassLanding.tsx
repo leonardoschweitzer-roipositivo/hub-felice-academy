@@ -12,13 +12,13 @@ import {
   MasterclassFaixaCta,
   MasterclassDestaque,
   MasterclassBonus,
-  MasterclassComparativo,
+  MasterclassCadastro,
   MasterclassAutoridade,
   MasterclassStats,
   MasterclassFinal,
 } from './MasterclassSections';
 import { MasterclassCasos } from './MasterclassCasos';
-import { MasterclassDepoimentos, MasterclassGarantia } from './MasterclassProvaGarantia';
+import { MasterclassDepoimentos } from './MasterclassDepoimentos';
 import { MasterclassFaq } from './MasterclassFaq';
 import { MasterclassFooter } from './MasterclassFooter';
 
@@ -28,14 +28,14 @@ import { WhatsappFloat } from '@/components/felice/ui/WhatsappFloat';
 import { WHATSAPP_URL } from './content';
 
 /* ============================================================
-   MASTERCLASS ZIGOMÁTICO DESCOMPLICADO — landing de vendas.
-   Padrão dourado/escuro Felice (fork da Maestria). Ticket baixo com
-   checkout: acesso único de R$ 67. Hero em VSL, sem contador.
+   MASTERCLASS ZIGOMÁTICO DESCOMPLICADO — liberação gratuita.
+   Padrão dourado/escuro Felice (fork da Maestria). Sem preço nem
+   checkout: o cadastro gera o lead e a equipe libera pelo WhatsApp.
 
    Ordem (espelha a página antiga, no nosso visual):
    Header → Hero(VSL) → Faixa-frase → Quem é o Dr.Sócrates →
    O que vai aprender → Faixa-CTA → Casos → Destaque → Depoimentos →
-   Bônus → Investimento → Garantia → Sobre mim → Stats →
+   Bônus → Cadastro → Sobre mim → Stats →
    FAQ → CTA final → Footer.
    ============================================================ */
 
@@ -62,15 +62,14 @@ export function MasterclassLanding() {
         <MasterclassDestaque />
         <MasterclassDepoimentos />
         <MasterclassBonus />
-        <MasterclassComparativo />
-        <MasterclassGarantia />
+        <MasterclassCadastro />
         <MasterclassAutoridade />
         <MasterclassStats />
         <MasterclassFaq />
         <MasterclassFinal />
       </main>
 
-      <AssinaturaUpsell curso="Zigomático Descomplicado" />
+      <AssinaturaUpsell curso="A masterclass" gratuito />
       <MasterclassFooter />
 
       <WhatsappFloat href={WHATSAPP_URL} />
