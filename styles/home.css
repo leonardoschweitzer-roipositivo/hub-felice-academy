@@ -1688,13 +1688,34 @@ html.hm-sem-rolagem {
   background: rgba(232, 180, 71, 0.12);
   color: var(--gold-bright);
 }
+.felice-home .hm-depos-esteira {
+  position: relative;
+}
+.felice-home .hm-depos-nav {
+  justify-content: flex-end;
+  margin: -8px 0 16px;
+}
+/* Esteira lateral: arrasta no celular, setas e trackpad no computador. */
 .felice-home .hm-depos {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  display: flex;
   gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  padding: 4px 2px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(232, 180, 71, 0.35) transparent;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 60px), transparent);
+  mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 60px), transparent);
+}
+.felice-home .hm-depos:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
 }
 .felice-home .hm-depo {
   margin: 0;
+  flex: 0 0 230px;
+  scroll-snap-align: start;
 }
 .felice-home .hm-depo-video {
   position: relative;
@@ -1782,8 +1803,13 @@ html.hm-sem-rolagem {
 }
 @media (max-width: 760px) {
   .felice-home .hm-depos {
-    grid-template-columns: repeat(2, 1fr);
     gap: 14px;
+  }
+  .felice-home .hm-depo {
+    flex-basis: 58vw;
+  }
+  .felice-home .hm-depos-nav {
+    display: none;
   }
 }
 

@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { DepoimentoHome, Trilha } from './content';
 
-/* Mural de depoimentos em vídeo (9:16), com filtro por trilha.
+/* Esteira de depoimentos em vídeo (9:16), com rolagem lateral, setas e
+   filtro por trilha.
    O player do Panda só carrega no clique: 12 iframes abertos de uma vez
    derrubariam a velocidade da página. Nenhuma frase é atribuída a quem
    fala — os vídeos vieram sem transcrição. */
@@ -18,6 +19,12 @@ export function Depoimentos({ itens }: { itens: DepoimentoHome[] }) {
   const [filtro, setFiltro] = useState<(typeof FILTROS)[number]>('Todos');
   const [tocando, setTocando] = useState<string | null>(null);
   const [mexeu, setMexeu] = useState(false);
+  const esteira = useRef<HTMLDivElement>(null);
+  const rolar = (dir: number) => {
+    const el = esteira.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: 'smooth' });
+  };
 
   const visiveis = filtro === 'Todos' ? itens : itens.filter((d) => d.trilha === filtro);
   const contagem = (f: (typeof FILTROS)[number]) =>
@@ -35,6 +42,7 @@ export function Depoimentos({ itens }: { itens: DepoimentoHome[] }) {
             onClick={() => {
               setMexeu(true);
               setFiltro(f);
+              esteira.current?.scrollTo({ left: 0 });
             }}
           >
             {f}
@@ -43,7 +51,16 @@ export function Depoimentos({ itens }: { itens: DepoimentoHome[] }) {
         ))}
       </div>
 
-      <div className="hm-depos">
+      <div className="hm-depos-esteira">
+      <div className="hm-fileira-nav hm-depos-nav">
+        <button type="button" onClick={() => rolar(-1)} aria-label="Depoimentos anteriores">
+          ‹
+        </button>
+        <button type="button" onClick={() => rolar(1)} aria-label="Próximos depoimentos">
+          ›
+        </button>
+      </div>
+      <div className="hm-depos" ref={esteira} role="region" aria-label="Depoimentos em vídeo" tabIndex={0}>
         {visiveis.map((d, i) => (
           <figure key={d.id} className={`hm-depo ${mexeu ? 'reveal in' : `reveal d${(i % 4) + 1}`}`}>
             <div className="hm-depo-video">
@@ -86,6 +103,7 @@ export function Depoimentos({ itens }: { itens: DepoimentoHome[] }) {
             </figcaption>
           </figure>
         ))}
+      </div>
       </div>
     </>
   );
