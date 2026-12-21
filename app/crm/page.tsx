@@ -20,7 +20,7 @@ const lato = Lato({
 export const metadata: Metadata = paginaMeta({
   title: 'Felice CRM — Software de Gestão para Clínicas Odontológicas',
   description:
-    'O Felice CRM organiza pacientes, agenda, vendas e faturamento da sua clínica em um só painel. Incluso nos planos da Felice Academy.',
+    'O Felice CRM organiza pacientes, agenda, vendas e faturamento da sua clínica em um só painel. Incluso nas mentorias da Felice Academy.',
 });
 
 export default function CrmPage() {

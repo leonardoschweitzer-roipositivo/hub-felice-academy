@@ -383,15 +383,14 @@ export const CATALOGO: OfertaKB[] = [
     rota: 'spin',
     ofertavel: false,
     paraQuem:
-      'dentista que quer todos os cursos da Felice Academy (Zigomático, Maestria, CRC, Recepção e Kit Gestão F4) e o Felice CRM num plano só, com suporte por WhatsApp',
+      'dentista que quer todos os cursos da Felice Academy (Zigomático, Maestria, CRC, Recepção e Kit Gestão F4) num plano só, com suporte por WhatsApp. O Felice CRM é contratado à parte: consulte a equipe',
     naoEhFit:
       'quem quer acompanhamento próximo do Dr. Sócrates (Mentoria de Gestão F4 ou Mentoria de Zigomático, que já incluem todos os cursos)',
     gatilhos: ['assinatura', 'todos os cursos', 'plano', 'eu te ensino', 'pacote', 'combo'],
-    lead: 'Todos os cursos da Felice Academy e o Felice CRM numa assinatura anual.',
+    lead: 'Todos os cursos da Felice Academy numa assinatura anual.',
     dores: [],
     inclui: [
       'Todos os cursos e materiais da Felice Academy',
-      'Felice CRM',
       'Suporte por WhatsApp',
     ],
     faq: [],
@@ -410,10 +409,10 @@ export const CATALOGO: OfertaKB[] = [
     rota: 'spin',
     ofertavel: false,
     paraQuem:
-      'alunos e mentorados da Felice: o Felice CRM está incluído nos planos Eu Te Ensino e Eu Te Oriento (mentorias)',
+      'mentorados da Felice: o Felice CRM está incluído nas mentorias (Eu Te Oriento). Na assinatura Eu Te Ensino ele não está incluso: é contratado à parte, com a equipe',
     naoEhFit: 'quem procura um software de gestão para comprar sozinho',
     gatilhos: ['crm', 'software', 'sistema', 'prontuário', 'agenda', 'felice crm'],
-    lead: 'O CRM da Felice, incluído nos planos de assinatura e nas mentorias.',
+    lead: 'O CRM da Felice, incluído nas mentorias e contratado à parte na assinatura.',
     dores: [],
     inclui: [],
     faq: [],

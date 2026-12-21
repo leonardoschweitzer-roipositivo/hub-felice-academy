@@ -102,8 +102,8 @@ export function CrmGarantia() {
           <div>
             <h3>Garantia de 7 dias</h3>
             <p>
-              O Felice CRM vem na assinatura da Felice Academy, que tem garantia de 7 dias. Se não
-              for para a sua clínica, você pede o reembolso dentro do prazo.
+              A assinatura da Felice Academy tem garantia de 7 dias. As condições do Felice CRM, a
+              nossa equipe confirma com você antes da contratação.
             </p>
           </div>
         </div>

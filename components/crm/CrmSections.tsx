@@ -34,11 +34,11 @@ export function CrmHero() {
           </p>
           <div className="hero-cta reveal d3">
             <a href="/#planos" className="btn btn-primary btn-lg">
-              Ver os planos com o CRM <span className="arrow">→</span>
+              Ver os planos <span className="arrow">→</span>
             </a>
           </div>
           <div className="hero-trust reveal d4">
-            <span>{check} Incluso nos planos da Felice Academy</span>
+            <span>{check} Incluso nas mentorias da Felice Academy</span>
             <span>{check} Setup em minutos</span>
             <span>{check} Suporte humano</span>
             <span>{check} 100% na nuvem</span>
@@ -79,7 +79,7 @@ export function CrmHero() {
 const STATS = [
   { num: '4 em 1', label: 'Pacientes, agenda, vendas e faturamento' },
   { num: '0 planilha', label: 'Tudo num só painel' },
-  { num: 'Incluso', label: 'Nos planos Eu Te Ensino e Eu Te Oriento' },
+  { num: 'Incluso', label: 'Nas mentorias Eu Te Oriento' },
   { num: '24/7', label: 'Acesso na nuvem' },
 ];
 
@@ -298,7 +298,8 @@ export function CrmAutoridade() {
 
 /* ---------- Oferta ---------- */
 export function CrmOferta() {
-  // O CRM não é vendido sozinho: vem nos planos de assinatura e nas mentorias.
+  // Incluso nas mentorias; na assinatura Eu Te Ensino é contratado à parte, sem
+  // preço publicado até a definição (reunião de 21/12/2026).
   return (
     <section className="sec offer" id="checkout">
       <div className="wrap">
@@ -307,12 +308,12 @@ export function CrmOferta() {
             Como ter o Felice CRM
           </span>
           <h2>
-            O Felice CRM vem <span className="gold-grad">nos planos da Felice Academy</span>
+            O Felice CRM vem <span className="gold-grad">nas mentorias da Felice Academy</span>
           </h2>
         </div>
 
         <div className="offer-card reveal d1">
-          <div className="ribbon">Incluso no Eu Te Ensino e no Eu Te Oriento</div>
+          <div className="ribbon">Incluso no Eu Te Oriento</div>
           <div className="offer-body">
             <h3>Felice CRM — plano completo</h3>
             <ul className="stack-list">
@@ -331,8 +332,8 @@ export function CrmOferta() {
             </ul>
 
             <p className="offer-inclui">
-              Assine o Eu Te Ensino e leve todos os cursos da Felice Academy com o Felice CRM.
-              Nas mentorias, o CRM vem com acompanhamento próximo da equipe Felice.
+              Nas mentorias, o CRM vem com acompanhamento próximo da equipe Felice. Na assinatura
+              Eu Te Ensino, ele é contratado à parte: consulte a nossa equipe.
             </p>
 
             <a href="/#planos" className="btn btn-primary btn-lg btn-block" style={{ marginTop: 8 }}>
@@ -380,7 +381,7 @@ export function CrmFinal() {
             Comece a gerenciar com <span className="gold-grad">método, não no improviso.</span>
           </h2>
           <p className="lead">
-            Assine a Felice Academy e tenha a operação inteira da clínica em um só lugar, junto com os cursos.
+            Tenha a operação inteira da clínica em um só lugar, com o acompanhamento da equipe Felice.
           </p>
           <a href="/#planos" className="btn btn-primary btn-lg" style={{ marginTop: 24 }}>
             Ver os planos <span className="arrow">→</span>

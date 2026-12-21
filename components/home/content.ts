@@ -7,7 +7,9 @@
    vende UM acesso a tudo, em dois níveis:
    - Eu Te Ensino  → assinatura anual de todos os cursos (checkout)
    - Eu Te Oriento → mentoria, em duas trilhas (candidatura, sem preço)
-   O Felice CRM (white-label do NEXUS ROI) entra nos dois.
+   O Felice CRM (white-label do NEXUS ROI) entra no Eu Te Oriento. No Eu Te
+   Ensino ele NÃO está nos 12x: é contratado à parte (reunião de 21/12/2026).
+   O preço com CRM ainda não foi definido — não publicar número.
 
    ⚠️ CONFIRMAR antes do merge (estão no PR):
    - ASSINATURA.parcela: 12x R$ 197 veio como EXEMPLO no briefing.
@@ -52,10 +54,10 @@ export const HERO = {
   titulo: ['Toda', 'a', 'Felice', 'Academy'],
   tituloOuro: ['em', 'uma', 'assinatura.'],
   lead:
-    'Os cursos do Dr. Sócrates, da cirurgia zigomática ao treinamento da sua CRC e da sua recepção, mais o Felice CRM para pôr o método na rotina da clínica. Um acesso, o ano inteiro.',
+    'Os cursos do Dr. Sócrates, da cirurgia zigomática ao treinamento da sua CRC e da sua recepção, com os manuais para pôr o método na rotina da clínica. Um acesso, o ano inteiro.',
   ctaPrimario: 'Quero assinar',
   ctaSecundario: 'Ver os cursos',
-  trust: ['Todos os cursos inclusos', 'Felice CRM incluso', 'Garantia de 7 dias'],
+  trust: ['Todos os cursos inclusos', 'Suporte por WhatsApp', 'Garantia de 7 dias'],
 };
 
 /* ---------- Catálogo (pôsteres verticais) ---------- */
@@ -239,7 +241,7 @@ export const POSTERS: Poster[] = FILEIRAS.flatMap((f) => f.itens);
 export const PROVA: { num: string; label: string }[] = [
   { num: '5', label: 'Cursos e materiais na assinatura' },
   { num: '2', label: 'Trilhas de mentoria' },
-  { num: '1', label: 'CRM para a sua clínica' },
+  { num: '4', label: 'Pilares do método F4' },
   { num: '7 dias', label: 'De garantia' },
 ];
 
@@ -255,9 +257,9 @@ export const VERBOS = [
   {
     verbo: 'Aplique',
     titulo: 'O método na rotina da clínica',
-    texto: 'O Felice CRM e os manuais do F4 para a equipe executar o que aprendeu.',
+    texto: 'Os manuais do F4 para a equipe executar o que aprendeu. E o Felice CRM, para quem quer a operação num sistema.',
     imagem: '/images/card-gestao-f4.jpg',
-    itens: ['Agenda, pacientes e funil de vendas', 'Follow-up e confirmações', 'POPs, scripts e calendário de marketing'],
+    itens: ['POPs, scripts e calendário de marketing', 'Rotina de recepção e de agendamento', 'Felice CRM incluso nas mentorias'],
   },
   {
     verbo: 'Seja orientado',
@@ -270,8 +272,8 @@ export const VERBOS = [
 
 /* ---------- Felice CRM ---------- */
 export const CRM = {
-  eyebrow: 'Incluso nos planos',
-  titulo: 'O Felice CRM vem junto.',
+  eyebrow: 'Incluso nas mentorias',
+  titulo: 'O Felice CRM organiza a clínica.',
   tituloOuro: 'Do curso para a rotina.',
   lead:
     'Pacientes, agenda, funil de vendas e indicadores da clínica em um só lugar, para a sua equipe aplicar no dia a dia o que aprendeu nos cursos.',
@@ -281,7 +283,7 @@ export const CRM = {
     { t: 'Follow-up e confirmações', d: 'Lembretes para a equipe retomar contato e confirmar consulta.' },
     { t: 'Indicadores', d: 'Faturamento e números da clínica para decidir com dado.' },
   ],
-  suporte: 'No Eu Te Ensino, o suporte é por WhatsApp. No Eu Te Oriento, o acompanhamento é próximo, com a equipe Felice.',
+  suporte: 'O Felice CRM está incluso nas mentorias Eu Te Oriento. No Eu Te Ensino, ele é contratado à parte: consulte a nossa equipe.',
 };
 
 /* ---------- Para a sua equipe ---------- */
@@ -327,8 +329,8 @@ export const PLANOS: Plano[] = [
     itens: [
       { t: 'Todos os cursos da Felice Academy', ok: true },
       { t: 'Kit Gestão F4', ok: true },
-      { t: 'Felice CRM para a sua clínica', ok: true },
       { t: 'Suporte por WhatsApp', ok: true },
+      { t: 'Felice CRM (contratado à parte)', ok: false },
       { t: 'Mentoria com o Dr. Sócrates', ok: false },
     ],
     cta: 'Quero assinar',
@@ -342,6 +344,7 @@ export const PLANOS: Plano[] = [
     para: 'Para estruturar os 4 pilares da clínica com acompanhamento.',
     itens: [
       { t: 'Tudo do Eu Te Ensino', ok: true },
+      { t: 'Felice CRM para a sua clínica', ok: true },
       { t: 'Encontros ao vivo individuais e em grupo', ok: true },
       { t: 'Treinamento da equipe nos 4 pilares', ok: true },
       { t: 'Acompanhamento do Dr. Sócrates', ok: true },
@@ -358,6 +361,7 @@ export const PLANOS: Plano[] = [
     para: 'Para operar zigomático com prática real.',
     itens: [
       { t: 'Tudo do Eu Te Ensino', ok: true },
+      { t: 'Felice CRM para a sua clínica', ok: true },
       { t: 'Encontro presencial de teoria e prática', ok: true },
       { t: 'Acompanhamento cirúrgico com o Dr. Sócrates', ok: true },
       { t: 'Encontros ao vivo', ok: true },
@@ -373,7 +377,7 @@ export const PLANOS: Plano[] = [
 export const COMPARATIVO: { item: string; v: [string, string, string] }[] = [
   { item: 'Todos os cursos', v: ['sim', 'sim', 'sim'] },
   { item: 'Kit Gestão F4', v: ['sim', 'sim', 'sim'] },
-  { item: 'Felice CRM', v: ['sim', 'sim', 'sim'] },
+  { item: 'Felice CRM', v: ['À parte', 'sim', 'sim'] },
   { item: 'Suporte', v: ['WhatsApp', 'Próximo', 'Próximo'] },
   { item: 'Encontros ao vivo', v: ['não', 'sim', 'sim'] },
   { item: 'Treinamento da equipe nos 4 pilares', v: ['Pelos cursos', 'Com mentoria', 'Pelos cursos'] },
@@ -465,7 +469,7 @@ export const CLINICA_FELICE = {
 export const FAQ: { q: string; a: string }[] = [
   {
     q: 'O que a assinatura Eu Te Ensino inclui?',
-    a: 'Todos os cursos da Felice Academy (Zigomático Descomplicado, Maestria Zigomática, CRC de Alta Performance e Recepção de Alta Performance), o Kit Gestão F4, o Felice CRM para a sua clínica e suporte por WhatsApp.',
+    a: 'Todos os cursos da Felice Academy (Zigomático Descomplicado, Maestria Zigomática, CRC de Alta Performance e Recepção de Alta Performance), o Kit Gestão F4 e suporte por WhatsApp. O Felice CRM é contratado à parte.',
   },
   {
     q: 'Como funciona o pagamento?',
@@ -477,7 +481,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Qual a diferença entre Eu Te Ensino e Eu Te Oriento?',
-    a: 'O Eu Te Ensino é para estudar e treinar a equipe no seu ritmo, com suporte por WhatsApp. O Eu Te Oriento é a mentoria: tudo do Eu Te Ensino mais o acompanhamento do Dr. Sócrates na trilha de Gestão F4 ou de Zigomático.',
+    a: 'O Eu Te Ensino é para estudar e treinar a equipe no seu ritmo, com suporte por WhatsApp. O Eu Te Oriento é a mentoria: tudo do Eu Te Ensino, mais o Felice CRM e o acompanhamento do Dr. Sócrates na trilha de Gestão F4 ou de Zigomático.',
   },
   {
     q: 'Por que a mentoria é por candidatura?',
@@ -488,8 +492,8 @@ export const FAQ: { q: string; a: string }[] = [
     a: 'Sim, os cursos de CRC e de Recepção foram feitos para a equipe. Fale com a nossa equipe para montar o acesso da sua clínica.',
   },
   {
-    q: 'O Felice CRM está incluso mesmo?',
-    a: 'Sim, nos dois planos. A diferença entre eles é o suporte: por WhatsApp no Eu Te Ensino e próximo, com a equipe Felice, no Eu Te Oriento.',
+    q: 'O Felice CRM está incluso?',
+    a: 'Nas mentorias Eu Te Oriento, sim. No Eu Te Ensino, o CRM não entra no valor da assinatura: se quiser usar na sua clínica, consulte a nossa equipe pelo WhatsApp.',
   },
   {
     q: 'Já comprei um curso avulso. E agora?',

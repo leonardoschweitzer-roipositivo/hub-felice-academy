@@ -21,7 +21,7 @@ const PERGUNTAS: { q: string; a: string }[] = [
   },
   {
     q: 'Como eu tenho acesso ao Felice CRM?',
-    a: 'O Felice CRM vem incluso nos planos da Felice Academy: na assinatura Eu Te Ensino, com suporte por WhatsApp, e nas mentorias Eu Te Oriento, com acompanhamento próximo da equipe Felice.',
+    a: 'O Felice CRM está incluso nas mentorias Eu Te Oriento, com acompanhamento próximo da equipe Felice. Na assinatura Eu Te Ensino, ele é contratado à parte: consulte a nossa equipe pelo WhatsApp.',
   },
 ];
 
