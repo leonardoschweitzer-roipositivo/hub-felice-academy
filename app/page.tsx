@@ -21,7 +21,7 @@ const lato = Lato({
 export const metadata: Metadata = paginaMeta({
   title: 'Felice Academy — Todos os cursos do Dr. Sócrates em uma assinatura',
   description:
-    'Assinatura Felice Academy: todos os cursos do Dr. Sócrates Tavares, do zigomático ao treinamento da CRC e da recepção, com o Felice CRM incluso. E mentorias para quem quer acompanhamento de perto.',
+    'Assinatura Felice Academy: todos os cursos do Dr. Sócrates Tavares, do zigomático ao treinamento da CRC e da recepção. E mentorias para quem quer acompanhamento de perto.',
 });
 
 export default function HomePage() {

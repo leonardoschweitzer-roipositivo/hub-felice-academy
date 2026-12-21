@@ -275,7 +275,7 @@ export function HomeLanding() {
                 Pare de comprar curso solto. <span className="gold-grad">Tenha o método inteiro.</span>
               </h2>
               <p className="lead">
-                Escolha quanto acompanhamento você quer. Os cursos e o Felice CRM vêm em todos os planos.
+                Escolha quanto acompanhamento você quer. Os cursos vêm em todos os planos; o Felice CRM, nas mentorias.
               </p>
             </div>
 
@@ -502,7 +502,7 @@ export function HomeLanding() {
               Sua clínica e sua equipe saem do improviso <span className="gold-grad">com um só acesso.</span>
             </h2>
             <p className="lead">
-              Todos os cursos, o Kit Gestão F4 e o Felice CRM por {ASSINATURA.parcela.vezes}{' '}
+              Todos os cursos e o Kit Gestão F4 por {ASSINATURA.parcela.vezes}{' '}
               {ASSINATURA.parcela.valor} no cartão.
             </p>
             <div className="hm-hero-cta">

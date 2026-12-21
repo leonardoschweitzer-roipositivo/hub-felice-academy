@@ -16,7 +16,7 @@ export function AssinaturaUpsell({ curso }: { curso: string }) {
             {curso} também está na assinatura. <span className="au-ouro">Leve todos os cursos.</span>
           </h2>
           <p>
-            Zigomático, Maestria, CRC, Recepção, Kit Gestão F4 e o Felice CRM num acesso só, por{' '}
+            Zigomático, Maestria, CRC, Recepção e Kit Gestão F4 num acesso só, por{' '}
             {ASSINATURA.parcela.vezes} de {ASSINATURA.parcela.valor} no cartão.
           </p>
         </div>

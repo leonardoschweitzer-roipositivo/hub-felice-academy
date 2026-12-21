@@ -29,7 +29,7 @@ export function ProdutosLanding() {
               Todos os produtos da <span className="gold-grad">Felice Academy</span>
             </h1>
             <p className="lead reveal d2">
-              Cursos, mentoria e software em um só lugar. Ou leve todos os cursos e o Felice CRM
+              Cursos, mentoria e software em um só lugar. Ou leve todos os cursos
               na assinatura Eu Te Ensino.
             </p>
             <div className="hub-hero-cta reveal d3">
