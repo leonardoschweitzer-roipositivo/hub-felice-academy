@@ -36,13 +36,17 @@ export function fireApplication(
   return { eventId, ...identity };
 }
 
-/** Dispara o Lead do assistente do site e retorna o tracking p/ o POST.
+/** Dispara o Lead (assistente ou liberação gratuita) e retorna o tracking p/ o POST.
  *
  *  É um evento SEPARADO do SubmitApplication de propósito: a candidatura
  *  tem formulário e rota próprios, e um lead de conversa não é uma
  *  candidatura. Contá-los juntos infla o volume de candidaturas e estraga
  *  a otimização das campanhas. */
-export function fireLead(slug: string | null, pagina: string): ApplicationTracking {
+export function fireLead(
+  slug: string | null,
+  pagina: string,
+  source = 'assistente'
+): ApplicationTracking {
   const eventId = `lead_${randomId()}`;
   const identity: BrowserIdentity = {
     fbp: getCookie('_fbp'),
@@ -53,7 +57,7 @@ export function fireLead(slug: string | null, pagina: string): ApplicationTracki
     window.fbq?.(
       'track',
       'Lead',
-      { source: 'assistente', pagina, ...(slug ? { product_slug: slug } : {}) },
+      { source, pagina, ...(slug ? { product_slug: slug } : {}) },
       { eventID: eventId }
     );
   }

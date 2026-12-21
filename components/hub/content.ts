@@ -53,7 +53,7 @@ export const PRODUTOS: Produto[] = [
     detalhes: [
       'Planejamento e protocolos passo a passo',
       'Casos reais comentados pelo Dr. Sócrates',
-      'Bônus aceleradores + garantia de 7 dias',
+      'Gratuita, com acesso liberado pelo WhatsApp',
     ],
   },
   {

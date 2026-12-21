@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { Check } from '@/components/felice/ui/icons';
+import { SecaoLiberacao } from '@/components/liberacao/SecaoLiberacao';
 import { MasterclassVsl } from './MasterclassVsl';
 import {
   HERO,
@@ -13,12 +14,11 @@ import {
   FAIXA_CTA,
   DESTAQUE,
   BONUS,
-  PLANOS,
   MENTOR,
   STATS,
   FINAL,
   OFERTA_ANCHOR,
-  CHECKOUT_URL,
+  ITENS_ACESSO,
 } from './content';
 
 /* ============================================================
@@ -26,8 +26,6 @@ import {
    Padrão dourado/escuro Felice (felice.css + maestria.css + masterclass.css).
    Copy em ./content.ts.
    ============================================================ */
-
-const brl = (n: number) => `R$ ${n.toLocaleString('pt-BR')}`;
 
 /* ---------- Hero (VSL) ---------- */
 export function MasterclassHero() {
@@ -234,7 +232,6 @@ export function MasterclassDestaque() {
 
 /* ---------- Bônus aceleradores ---------- */
 export function MasterclassBonus() {
-  const total = BONUS.reduce((s, b) => s + b.valor, 0);
   return (
     <section className="sec" id="bonus">
       <div className="wrap">
@@ -253,86 +250,18 @@ export function MasterclassBonus() {
               <span className="mz-bonus-tag">{b.tag}</span>
               <h3>{b.titulo}</h3>
               <p>{b.texto}</p>
-              <div className="mz-bonus-price">
-                <span className="mz-bonus-price-lbl">Valor</span>
-                <span className="mz-bonus-price-val">{brl(b.valor)}</span>
-              </div>
             </article>
           ))}
-        </div>
-
-        <div className="mz-bonus-total reveal">
-          <div className="mz-bonus-total-row">
-            <span className="mz-bonus-total-lbl">
-              <Check size={18} stroke="currentColor" /> Total em bônus
-            </span>
-            <span className="mz-bonus-total-val">{brl(total)}</span>
-          </div>
-          <p className="mz-bonus-total-note">
-            Tudo isto já está <b>incluso no acesso</b> — por apenas R$ 67.
-          </p>
         </div>
       </div>
     </section>
   );
 }
 
-/* ---------- O investimento (acesso único de R$ 67) ---------- */
-export function MasterclassComparativo() {
+/* ---------- Cadastro (liberação gratuita) ---------- */
+export function MasterclassCadastro() {
   return (
-    <section className="sec offer" id="acesso">
-      <div className="wrap">
-        <div className="sec-head center reveal">
-          <span className="eyebrow" style={{ justifyContent: 'center' }}>
-            O investimento
-          </span>
-          <h2>
-            Tudo isto por <span className="gold-grad">R$ 67</span>
-          </h2>
-        </div>
-
-        <div className="mc-planos">
-          {PLANOS.map((p, i) => (
-            <div
-              className={`offer-card mc-plano${p.destaque ? ' mc-plano--destaque' : ''} reveal${i ? ' d1' : ''}`}
-              key={p.nome}
-            >
-              {p.ribbon && <div className="ribbon">{p.ribbon}</div>}
-              <div className="offer-body">
-                <h3>{p.nome}</h3>
-
-                <div className="price-box">
-                  <div className="small">{p.parcela.vezes} de</div>
-                  <div className="big">
-                    <span className="cur">R$</span>
-                    <span className="amount">{p.parcela.valor.replace(/^R\$\s*/, '')}</span>
-                  </div>
-                  <div className="note">ou {p.aVista} à vista · acesso imediato</div>
-                </div>
-
-                <ul className="stack-list">
-                  {p.inclui.map((item) => (
-                    <li key={item}>
-                      <span className="it">
-                        <Check size={18} stroke="currentColor" /> {item}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
-                <a
-                  href={p.href}
-                  className={`btn btn-lg btn-block ${p.destaque ? 'btn-primary' : 'btn-ghost'}`}
-                  style={{ marginTop: 8 }}
-                >
-                  {p.cta} {p.destaque && <span className="arrow">→</span>}
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <SecaoLiberacao slug="masterclass-zigomatico" titulo="a masterclass" inclui={ITENS_ACESSO} />
   );
 }
 
@@ -398,7 +327,7 @@ export function MasterclassFinal() {
             {FINAL.titlePre} <span className="gold-grad">{FINAL.titleGold}</span>
           </h2>
           <p className="lead">{FINAL.lead}</p>
-          <a href={CHECKOUT_URL} className="btn btn-primary btn-lg" style={{ marginTop: 24 }}>
+          <a href={OFERTA_ANCHOR} className="btn btn-primary btn-lg" style={{ marginTop: 24 }}>
             {FINAL.cta} <span className="arrow">→</span>
           </a>
         </div>

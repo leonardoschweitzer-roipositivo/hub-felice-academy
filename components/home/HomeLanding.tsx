@@ -16,7 +16,7 @@ import { RevealOnScroll } from '@/components/felice/ui/RevealOnScroll';
 import { WhatsappFloat } from '@/components/felice/ui/WhatsappFloat';
 import { PandaPreconnect } from '@/components/felice/ui/PandaPreconnect';
 import { ViewContent } from '@/components/tracking/ViewContent';
-import { FAQ_GRATUITO, FILEIRAS_HOME, GRATUITOS, GRATUITOS_ATIVO } from './gratuitos';
+import { FAQ_GRATUITO, FILEIRAS_HOME, GRATUITOS } from './gratuitos';
 import {
   AGENTES,
   ASSINATURA,
@@ -30,7 +30,6 @@ import {
   MENTORIAS,
   PACOTES,
   PROVA,
-  PROVA_COM_GRATUITOS,
   VERBOS,
 } from './content';
 
@@ -161,7 +160,7 @@ export function HomeLanding() {
                 Criado e ensinado pelo <b>Dr. Sócrates Tavares</b>, cirurgião-dentista, especialista e mestre.
               </p>
             </div>
-            {(GRATUITOS_ATIVO ? PROVA_COM_GRATUITOS : PROVA).map((p, i) => (
+            {PROVA.map((p, i) => (
               <div key={p.label} className={`hm-prova-item reveal d${i + 1}`}>
                 <b>{p.num}</b>
                 <span>{p.label}</span>
@@ -187,42 +186,33 @@ export function HomeLanding() {
           </div>
         </section>
 
-        {/* Gratuitos: em produção só com os links de cadastro (./gratuitos.ts) */}
-        {GRATUITOS_ATIVO && (
-          <section className="hm-gratis" id="gratuitos">
-            <div className="wrap">
-              <div className="hm-gratis-head reveal">
-                <span className="hm-gratis-tag">Gratuito</span>
-                <h2>Comece de graça. Conheça a plataforma por dentro.</h2>
-                <p>Dois conteúdos da Felice Academy liberados com um cadastro.</p>
-              </div>
-              <div className="hm-gratis-grid">
-                {GRATUITOS.map((g, i) => (
-                  <article key={g.id} className={`hm-gratis-card reveal d${i + 1}`}>
-                    <div className="hm-gratis-img">
-                      <Image src={g.imagem} alt="" fill sizes="(max-width: 760px) 40vw, 200px" />
-                    </div>
-                    <div className="hm-gratis-txt">
-                      <small>{g.tipo}</small>
-                      <h3>{g.nome}</h3>
-                      <p>{g.texto}</p>
-                      {g.cadastroUrl ? (
-                        <a href={g.cadastroUrl} className="hm-gratis-btn">
-                          {g.cta} <span aria-hidden="true">→</span>
-                        </a>
-                      ) : (
-                        <>
-                          <span className="hm-gratis-btn is-off">{g.cta}</span>
-                          <em>Prévia: falta o link de cadastro</em>
-                        </>
-                      )}
-                    </div>
-                  </article>
-                ))}
-              </div>
+        {/* Gratuitos: o cadastro fica na página de cada conteúdo (./gratuitos.ts) */}
+        <section className="hm-gratis" id="gratuitos">
+          <div className="wrap">
+            <div className="hm-gratis-head reveal">
+              <span className="hm-gratis-tag">Gratuito</span>
+              <h2>Comece de graça. Conheça a plataforma por dentro.</h2>
+              <p>Dois conteúdos da Felice Academy com cadastro gratuito. A equipe libera o acesso pelo WhatsApp.</p>
             </div>
-          </section>
-        )}
+            <div className="hm-gratis-grid">
+              {GRATUITOS.map((g, i) => (
+                <article key={g.id} className={`hm-gratis-card reveal d${i + 1}`}>
+                  <div className="hm-gratis-img">
+                    <Image src={g.imagem} alt="" fill sizes="(max-width: 760px) 40vw, 200px" />
+                  </div>
+                  <div className="hm-gratis-txt">
+                    <small>{g.tipo}</small>
+                    <h3>{g.nome}</h3>
+                    <p>{g.texto}</p>
+                    <a href={g.cadastroUrl} className="hm-gratis-btn">
+                      {g.cta} <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* Aprenda · Aplique · Seja orientado */}
         <section className="hm-verbos sec">
@@ -551,7 +541,7 @@ export function HomeLanding() {
             <div className="hm-faq-lista">
               <span className="eyebrow reveal">Perguntas frequentes</span>
               <h2 className="reveal d1">Antes de assinar</h2>
-              {(GRATUITOS_ATIVO ? [...FAQ, FAQ_GRATUITO] : FAQ).map((f, i) => (
+              {[...FAQ, FAQ_GRATUITO].map((f, i) => (
                 <details key={f.q} className={`hm-faq-item reveal d${(i % 4) + 1}`}>
                   <summary>{f.q}</summary>
                   <p>{f.a}</p>

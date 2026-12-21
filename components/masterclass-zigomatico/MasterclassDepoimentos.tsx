@@ -1,8 +1,8 @@
-/* Depoimentos de alunos + Garantia da Masterclass Zigomático Descomplicado. */
+/* Depoimentos de alunos da Masterclass Zigomático Descomplicado. */
 'use client';
 
 import { useRef } from 'react';
-import { DEPOIMENTOS, GARANTIA, OFERTA_ANCHOR } from './content';
+import { DEPOIMENTOS } from './content';
 
 export function MasterclassDepoimentos() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -85,47 +85,6 @@ export function MasterclassDepoimentos() {
               <path d="m9 18 6-6-6-6" />
             </svg>
           </button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function MasterclassGarantia() {
-  return (
-    <section className="sec" style={{ paddingTop: 0 }}>
-      <div className="wrap">
-        <div className="guarantee reveal">
-          <div className="seal">
-            <svg className="seal-svg" viewBox="0 0 200 200" aria-hidden="true">
-              <defs>
-                <path id="seal-arc-mc" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
-              </defs>
-              <circle className="seal-ring" cx="100" cy="100" r="92" />
-              <circle className="seal-ring seal-ring--inner" cx="100" cy="100" r="64" />
-              <g className="seal-rotor">
-                <text className="seal-text">
-                  <textPath href="#seal-arc-mc" startOffset="0%">
-                    GARANTIA INCONDICIONAL · 7 DIAS · GARANTIA INCONDICIONAL ·
-                  </textPath>
-                </text>
-              </g>
-            </svg>
-            <div className="seal-core">
-              <svg className="seal-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 2 4 5v6c0 5 3.4 8.3 8 11 4.6-2.7 8-6 8-11V5l-8-3Z" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
-              <b>7 DIAS</b>
-            </div>
-          </div>
-          <div>
-            <h3>{GARANTIA.titulo}</h3>
-            <p>{GARANTIA.texto}</p>
-            <a href={OFERTA_ANCHOR} className="btn btn-primary btn-lg" style={{ marginTop: 18 }}>
-              {GARANTIA.cta} <span className="arrow">→</span>
-            </a>
-          </div>
         </div>
       </div>
     </section>

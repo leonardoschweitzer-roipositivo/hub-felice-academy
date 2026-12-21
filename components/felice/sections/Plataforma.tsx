@@ -72,7 +72,7 @@ const RECURSOS: Recurso[] = [
     ),
   },
   {
-    titulo: 'Acesso vitalício',
+    titulo: 'Acesso online',
     descricao: 'Abre em qualquer dispositivo, pelo navegador, sem instalar nada — e sempre atualizado.',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" {...stroke}>

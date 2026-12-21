@@ -96,7 +96,7 @@ type Linha = {
 const INVENTARIO: Linha[] = [
   {
     produto: 'Kit Gestão F4',
-    meta: 'R$ 97',
+    meta: 'Gratuito',
     href: '/produtos/kitgestaof4/',
     cels: [
       { t: 'no ar', k: 'ok' },
@@ -122,7 +122,7 @@ const INVENTARIO: Linha[] = [
   },
   {
     produto: 'Masterclass Zigomático',
-    meta: 'R$ 67',
+    meta: 'Gratuito',
     href: '/produtos/masterclass-zigomatico/',
     cels: [
       { t: 'no ar', k: 'ok' },

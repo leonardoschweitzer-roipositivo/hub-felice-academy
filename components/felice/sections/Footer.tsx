@@ -1,4 +1,3 @@
-import { CHECKOUT_URL } from '../config';
 import { FeliceLogo } from '@/components/felice/ui/FeliceLogo';
 
 /* Rodapé compartilhado por todas as páginas do site.
@@ -51,7 +50,3 @@ export function Footer({
     </footer>
   );
 }
-
-/** Checkout do Kit — reexportado para a landing do Kit continuar passando
-    o próprio link sem importar de dois lugares. */
-export { CHECKOUT_URL };

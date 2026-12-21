@@ -11,7 +11,7 @@
 export const FAQ: { q: string; a: string }[] = [
   {
     q: 'Como eu recebo o material?',
-    a: 'O acesso é liberado imediatamente após a confirmação do pagamento. Você entra na plataforma online pelo navegador e já começa a usar hoje mesmo — nada para baixar ou instalar, e o acesso é vitalício.',
+    a: 'Você preenche o cadastro nesta página e envia a mensagem que abre pronta no WhatsApp. A equipe confere e libera o seu acesso por lá. Depois é só entrar na plataforma pelo navegador, sem baixar nem instalar nada.',
   },
   {
     q: 'Funciona no celular? Preciso de internet?',
@@ -30,7 +30,7 @@ export const FAQ: { q: string; a: string }[] = [
     a: 'Sim — esse é exatamente o objetivo. Os POPs e scripts existem para direcionar a equipe inteira e padronizar o atendimento.',
   },
   {
-    q: 'E se eu não gostar?',
-    a: 'Você tem 7 dias de garantia incondicional. Se não for para você, é só pedir o reembolso e devolvemos o valor integral.',
+    q: 'O Kit é gratuito mesmo?',
+    a: 'Sim. O Kit Gestão F4 não tem custo e o cadastro não pede cartão.',
   },
 ];

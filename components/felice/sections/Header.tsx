@@ -25,8 +25,8 @@ export function Header() {
           <a href="#metodo" className="btn btn-ghost">
             O método
           </a>
-          <a href="#checkout" className="btn btn-primary">
-            Garantir por R$ 97
+          <a href="#cadastro" className="btn btn-primary">
+            Acesso gratuito
           </a>
         </div>
       </div>

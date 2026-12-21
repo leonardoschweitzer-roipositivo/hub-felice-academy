@@ -1,4 +1,4 @@
-import { CHECKOUT_URL } from './content';
+import { OFERTA_ANCHOR } from './content';
 import { FeliceLogo } from '@/components/felice/ui/FeliceLogo';
 
 /* Rodapé da Masterclass — mesmas classes/legal do Felice. */
@@ -13,7 +13,7 @@ export function MasterclassFooter() {
         </div>
         <div className="foot-links">
           <a href="#bonus">Bônus</a>
-          <a href={CHECKOUT_URL}>Garantir meu acesso</a>
+          <a href={OFERTA_ANCHOR}>Acesso gratuito</a>
           <a href="/privacidade">Política de Privacidade</a>
           <a href="/termos">Termos de Uso</a>
         </div>

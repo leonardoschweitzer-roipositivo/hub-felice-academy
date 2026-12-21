@@ -1,8 +1,8 @@
 const STATS = [
   { num: '+1.200', label: 'Dentistas usando o método' },
   { num: '4', label: 'Áreas, agora interativas' },
-  { num: '7 dias', label: 'Garantia incondicional' },
-  { num: 'R$ 97', label: 'Acesso imediato e vitalício' },
+  { num: '17', label: 'Ferramentas para a equipe' },
+  { num: 'Grátis', label: 'Liberado pelo WhatsApp' },
 ];
 
 export function Numeros() {

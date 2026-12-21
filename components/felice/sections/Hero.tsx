@@ -50,14 +50,13 @@ export function Hero() {
 
         <div className="hero-copy">
           <div className="hero-cta">
-            <a href="#checkout" className="btn btn-primary btn-lg">
-              Liberar Acesso por R$ 97 <span className="arrow">→</span>
+            <a href="#cadastro" className="btn btn-primary btn-lg">
+              Liberar meu acesso gratuito <span className="arrow">→</span>
             </a>
           </div>
           <div className="hero-trust">
-            <span>{check} Acesso imediato</span>
-            <span>{check} Garantia de 7 dias</span>
-            <span>{check} Pagamento seguro</span>
+            <span>{check} 100% gratuito</span>
+            <span>{check} Liberado pelo WhatsApp</span>
             <span>{check} Assistente F4 incluso</span>
           </div>
         </div>

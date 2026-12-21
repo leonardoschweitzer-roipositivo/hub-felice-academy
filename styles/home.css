@@ -1438,14 +1438,6 @@ html.hm-sem-rolagem {
   color: #231701;
   font-weight: 700;
 }
-.felice-home .hm-gratis-btn.is-off {
-  opacity: 0.55;
-}
-.felice-home .hm-gratis-txt em {
-  margin-top: 8px;
-  font-size: 0.78rem;
-  color: var(--muted);
-}
 @media (max-width: 960px) {
   .felice-home .hm-gratis-grid {
     grid-template-columns: 1fr;

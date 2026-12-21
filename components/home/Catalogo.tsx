@@ -161,7 +161,7 @@ export function Catalogo({ fileiras }: { fileiras: Fileira[] }) {
               <p className="hm-ficha-nota">
                 {aberto.nota ??
                   (aberto.selo === 'gratuito'
-                    ? 'Liberado na plataforma com um cadastro.'
+                    ? 'Gratuito: a equipe libera o acesso pelo WhatsApp.'
                     : aberto.selo === 'assinatura'
                     ? 'Incluído no Eu Te Ensino e nas duas mentorias.'
                     : 'Entrada por candidatura. Inclui todos os cursos e o Felice CRM.')}

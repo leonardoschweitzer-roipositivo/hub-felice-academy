@@ -11,6 +11,9 @@ export type Funnel = {
   value: number;
   /** content_name do evento Meta */
   contentName: string;
+  /** Liberado de graça desde 21/12/2026: o ViewContent vai sem valor. `offer` e
+   *  `value` ficam para uma compra antiga da Greenn ainda ser reconhecida. */
+  gratuito?: boolean;
 };
 
 /** Funis pagos (Green). Chave = slug do produto. */
@@ -20,6 +23,7 @@ export const FUNNELS: Record<string, Funnel> = {
     offer: 'gBBy3H',
     value: 97.0,
     contentName: 'Kit Sistema de Gestão F4',
+    gratuito: true,
   },
   'maestria-zigomatica': {
     slug: 'maestria-zigomatica',
@@ -32,6 +36,7 @@ export const FUNNELS: Record<string, Funnel> = {
     offer: 'eKgG4W',
     value: 67.0,
     contentName: 'Masterclass Zigomático',
+    gratuito: true,
   },
   /* `gestao-f4` saiu daqui em 11/08/2026 junto com a landing: o "Curso
      Gestão F4" não existe — Gestão F4 é a consultoria de 4 semanas, que
