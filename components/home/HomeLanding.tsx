@@ -24,6 +24,7 @@ import {
   COMPARATIVO,
   CREDS,
   CRM,
+  CRM_SITE_URL,
   DEPOIMENTOS,
   EQUIPE,
   FAQ,
@@ -267,6 +268,14 @@ export function HomeLanding() {
                 ))}
               </ul>
               <p className="hm-crm-suporte reveal">{CRM.suporte}</p>
+              <a
+                href={CRM_SITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-ghost btn-lg hm-crm-cta reveal"
+              >
+                {CRM.cta} <span className="arrow">→</span>
+              </a>
             </div>
             <CrmMock />
           </div>
