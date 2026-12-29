@@ -271,6 +271,9 @@ export const VERBOS = [
 ];
 
 /* ---------- Felice CRM ---------- */
+/* Página de apresentação do CRM. Não tem tela de login: não usar como "Entrar". */
+export const CRM_SITE_URL = 'https://crm.feliceacademy.com.br/';
+
 export const CRM = {
   eyebrow: 'Incluso nas mentorias',
   titulo: 'O Felice CRM organiza a clínica.',
@@ -284,6 +287,7 @@ export const CRM = {
     { t: 'Indicadores', d: 'Faturamento e números da clínica para decidir com dado.' },
   ],
   suporte: 'O Felice CRM está incluso nas mentorias Eu Te Oriento. No Eu Te Ensino, você escolhe: só os cursos ou os cursos com o CRM.',
+  cta: 'Conhecer o Felice CRM',
 };
 
 /* ---------- Para a sua equipe ---------- */

@@ -1081,6 +1081,9 @@ html.hm-sem-rolagem {
   font-size: 0.88rem;
   color: var(--muted);
 }
+.felice-home .hm-crm-cta {
+  margin-top: 22px;
+}
 .felice-home .hm-crm-mock {
   position: relative;
   border-radius: 16px;
