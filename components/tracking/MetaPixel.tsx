@@ -22,7 +22,7 @@ import { getCookie, setCookie, randomId } from '@/lib/tracking/cookies';
 
 const COOKIE_VISITOR = 'visitor_id';
 /** Último clique de anúncio (fbclid + utm_*), em formato de query string. */
-const COOKIE_CLICK = 'fa_click';
+export const COOKIE_CLICK = 'fa_click';
 const ONE_YEAR = 60 * 60 * 24 * 365;
 /** Validade do _fbc recomendada pela Meta; usada também no clique guardado. */
 const NINETY_DAYS = 60 * 60 * 24 * 90;

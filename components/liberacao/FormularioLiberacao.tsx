@@ -11,12 +11,16 @@
 import { useState, type FormEvent } from 'react';
 import { whatsappUrl } from '@/lib/whatsapp/contato';
 import { fireLead } from '@/components/tracking/application';
+import { COOKIE_CLICK } from '@/components/tracking/MetaPixel';
+import { getCookie } from '@/lib/tracking/cookies';
 import {
+  CHAVES_ATRIBUICAO,
   LIBERACOES,
   digitos,
   emailValido,
   nomeValido,
   telefoneValido,
+  type Atribuicao,
   type SlugLiberacao,
 } from './config';
 
@@ -26,6 +30,27 @@ function mascarar(v: string): string {
   if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
   if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
   return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+}
+
+/* UTMs e id de clique para o CRM. Se a URL atual traz qualquer um deles, vale
+   só ela; senão, o clique guardado pelo MetaPixel. Nunca soma os dois: seriam
+   cliques diferentes. */
+function lerAtribuicao(): Atribuicao {
+  const extrair = (query: string) => {
+    const params = new URLSearchParams(query);
+    const achado: Atribuicao = {};
+    CHAVES_ATRIBUICAO.forEach((k) => {
+      const v = params.get(k);
+      if (v) achado[k] = v;
+    });
+    return achado;
+  };
+  try {
+    const daUrl = extrair(window.location.search);
+    return Object.keys(daUrl).length ? daUrl : extrair(getCookie(COOKIE_CLICK) ?? '');
+  } catch {
+    return {}; // cookie corrompido não pode travar o cadastro
+  }
 }
 
 export function FormularioLiberacao({ slug }: { slug: SlugLiberacao }) {
@@ -76,7 +101,13 @@ export function FormularioLiberacao({ slug }: { slug: SlugLiberacao }) {
       headers: { 'Content-Type': 'application/json' },
       // Sobrevive à troca de aba ou de página.
       keepalive: true,
-      body: JSON.stringify({ produto: slug, contato, aceite: true, tracking }),
+      body: JSON.stringify({
+        produto: slug,
+        contato,
+        aceite: true,
+        tracking,
+        atribuicao: lerAtribuicao(),
+      }),
     }).catch((err) => console.error('[liberacao] lead não registrado', err));
 
     /* Ainda dentro do gesto do usuário: depois de um await o Safari bloqueia

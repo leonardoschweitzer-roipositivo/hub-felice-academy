@@ -29,6 +29,20 @@ export function ehSlugLiberacao(v: unknown): v is SlugLiberacao {
   return typeof v === 'string' && Object.prototype.hasOwnProperty.call(LIBERACOES, v);
 }
 
+/* ---------- Atribuição do anúncio, repassada ao CRM ---------- */
+
+export const CHAVES_ATRIBUICAO = [
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_content',
+  'utm_term',
+  'fbclid',
+  'gclid',
+] as const;
+
+export type Atribuicao = Partial<Record<(typeof CHAVES_ATRIBUICAO)[number], string>>;
+
 /* ---------- Validação, igual no formulário e na rota ---------- */
 
 export const digitos = (s: string) => s.replace(/\D/g, '');

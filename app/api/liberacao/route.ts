@@ -2,20 +2,24 @@
    POST /api/liberacao/ · cadastro das páginas gratuitas (Kit Gestão F4 e
    Zigomático Descomplicado). A equipe libera o acesso pelo WhatsApp.
 
-   Mesmo contrato das outras rotas de lead: encaminha ao LEAD_WEBHOOK_URL
-   e, sem ele, só registra no log. O evento do Meta é `Lead`, sem valor:
-   cadastro gratuito nunca pode contar como Purchase.
+   O cadastro vai para o CRM NEXUS ROI, no formulário do próprio produto
+   (lib/nexus/lead.ts), e não para a LEAD_WEBHOOK_URL das outras rotas. O
+   evento do Meta é `Lead`, sem valor: cadastro gratuito nunca pode contar
+   como Purchase.
    ============================================================ */
 
 import { NextResponse } from 'next/server';
 import { sendLeadEvent } from '@/lib/tracking/lead';
+import { enviarAoNexus } from '@/lib/nexus/lead';
 import { ipDe } from '@/lib/assistente/rate-limit';
 import {
+  CHAVES_ATRIBUICAO,
   LIBERACOES,
   ehSlugLiberacao,
   emailValido,
   nomeValido,
   telefoneValido,
+  type Atribuicao,
 } from '@/components/liberacao/config';
 
 export const runtime = 'nodejs';
@@ -48,6 +52,7 @@ export async function POST(req: Request) {
     aceite?: unknown;
     contato?: Record<string, unknown>;
     tracking?: Record<string, unknown>;
+    atribuicao?: Record<string, unknown>;
   } | null;
   try {
     body = await req.json();
@@ -69,31 +74,14 @@ export async function POST(req: Request) {
   if (body?.aceite !== true) return recusa('missing_consent', 400);
 
   const produto = LIBERACOES[slug];
-  const lead = {
-    produto: slug,
-    origem: produto.origem,
-    pagina: produto.pagina,
-    contato,
-    aceite: true,
-    recebidoEm: new Date().toISOString(),
-  };
+  const atribuicao: Atribuicao = {};
+  CHAVES_ATRIBUICAO.forEach((k) => {
+    const v = texto(body?.atribuicao?.[k], 500);
+    if (v) atribuicao[k] = v;
+  });
 
-  const webhook = process.env.LEAD_WEBHOOK_URL;
-  if (webhook) {
-    try {
-      const res = await fetch(webhook, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(lead),
-        signal: AbortSignal.timeout(5000),
-      });
-      if (!res.ok) console.error('[liberacao] webhook respondeu', res.status);
-    } catch (err) {
-      console.error('[liberacao] webhook falhou:', err);
-    }
-  } else {
-    console.log('[liberacao] LEAD_WEBHOOK_URL não definido. Lead recebido:', JSON.stringify(lead));
-  }
+  // Em paralelo com o CAPI: CRM lento não atrasa o evento do Meta.
+  const envioAoNexus = enviarAoNexus(slug, contato, atribuicao);
 
   const eventId = texto(body?.tracking?.eventId, 80);
   if (eventId) {
@@ -114,6 +102,9 @@ export async function POST(req: Request) {
     });
     if (!result.ok) console.error('[liberacao] CAPI Lead falhou', result.status);
   }
+
+  // Espera antes de responder: a função pode ser congelada depois da resposta.
+  await envioAoNexus;
 
   return NextResponse.json({ ok: true });
 }

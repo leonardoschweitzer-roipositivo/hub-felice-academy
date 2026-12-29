@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export default function PrivacidadePage() {
   return (
     <div className={`${poppins.variable} ${lato.variable}`}>
-      <LegalPage title="Política de Privacidade" updatedAt="11 de novembro de 2026">
+      <LegalPage title="Política de Privacidade" updatedAt="29 de dezembro de 2026">
         <p>
           A <strong>Felice Academy</strong> (CNPJ 25.307.550/0001-89) respeita a sua privacidade e
           está comprometida com a proteção dos dados pessoais que você compartilha conosco. Esta
@@ -87,6 +87,14 @@ export default function PrivacidadePage() {
           Compartilhamos informações apenas com prestadores de serviço essenciais à operação (como
           plataformas de pagamento, hospedagem e e-mail), com a Meta para medir o resultado dos
           nossos anúncios (ver a seção 4) e quando exigido por lei ou por autoridade competente.
+        </p>
+
+        <p>
+          Quando você se cadastra para receber o acesso gratuito ao Kit Gestão F4 ou à Masterclass
+          Zigomático Descomplicado, enviamos o seu nome, WhatsApp, e-mail, o produto e a página de
+          origem do cadastro e os dados do anúncio ou link que trouxe você até nós (como parâmetros
+          de campanha e identificadores de clique) ao CRM NEXUS ROI, que atua como nosso operador
+          para liberar o acesso e permitir o atendimento pela nossa equipe.
         </p>
 
         <h2>4. Cookies</h2>
